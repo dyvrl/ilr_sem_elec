@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 3 · Activities: Series, parallel and the voltage divider · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 3 of 26</p>
+    <h1>Lesson 3: Series, parallel and the voltage divider</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson03.html"><span class="step">1</span> Overview</a>
+      <a href="lesson03-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson03-activities.html" class="current" aria-current="page"><span class="step">3</span> Activities</a>
+      <a href="lesson03-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson03-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="warmup">Warm-up: power up and find your parts</h2>
+    <ol>
+      <li>Set up the power module as in lesson 2: + pins on the red rails, both jumpers on <strong>5V</strong>. Switch on and check you read about 5.0 V between the rails. Switch off.</li>
+      <li>Find these resistors in your kit: <strong>1 kΩ, 2 kΩ, two 10 kΩ, 100 kΩ</strong>. Check each one with the meter in Ω mode.</li>
+    </ol>
+
+    <h2 id="activities">Activities</h2>
+    <p>As in lesson 2: <strong>predict first</strong> with the formula, then measure, then compare. Always give a value with its unit.</p>
+
+    <section class="activity">
+      <h3>Activity 1: Resistors in series</h3>
+      <div class="box goal"><p><strong>Goal:</strong> check that series resistances add, and that their voltages add up to the supply (Kirchhoff's voltage law).</p></div>
+      <ol>
+        <li>Predict: total resistance of 1 kΩ + 2 kΩ, the current on 5 V, and the voltage across each resistor.</li>
+        <li>Module <strong>off</strong>. Build: + rail → <strong>1 kΩ</strong> → row 10 → <strong>2 kΩ</strong> → row 15. Leave row 15 unconnected for now.</li>
+        <li>Meter in Ω mode: measure from the + rail to row 15. That is the total resistance.</li>
+        <li>Put a jumper from row 15 to the − rail. Meter on DC voltage. Switch on.</li>
+        <li>Measure the voltage across the 1 kΩ (+ rail to row 10) and across the 2 kΩ (row 10 to row 15). Add them. Switch off.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>Total: about <strong>3 kΩ</strong>. Current: 5 ÷ 3 ≈ 1.67 mA.</p>
+          <p>V across 1 kΩ ≈ <strong>1.67 V</strong>, V across 2 kΩ ≈ <strong>3.33 V</strong>. Together: 5 V. The bigger resistor takes the bigger share, in exact proportion: 2 kΩ is twice 1 kΩ and takes twice the voltage.</p>
+        </div></details>
+      <details class="stuck"><summary>Stuck? The total resistance reads 1 kΩ or 2 kΩ, not 3 kΩ</summary>
+        <div class="answer">
+          <ul>
+            <li>Are both resistors sharing <strong>row 10</strong>, with nothing else in that row?</li>
+            <li>Was row 15 still connected to the − rail? Then the meter also sees the path back through the rails. Remove the jumper while you measure Ω.</li>
+          </ul>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 2: Resistors in parallel</h3>
+      <div class="box goal"><p><strong>Goal:</strong> check that the total resistance in parallel is smaller, and that the currents add up (Kirchhoff's current law).</p></div>
+      <ol>
+        <li>Predict: total resistance of 10 kΩ ∥ 10 kΩ, the current through each on 5 V, and the total current.</li>
+        <li>Module <strong>off</strong>. Put both <strong>10 kΩ</strong> resistors from the + rail to <strong>row 20</strong>, side by side.</li>
+        <li>Meter in Ω mode: measure from the + rail to row 20.</li>
+        <li>Meter on <strong>DC mA</strong>, red probe in the mA socket. Red probe in row 20, black probe on the − rail. Switch on and read the total current. Switch off.</li>
+        <li>Pull one 10 kΩ out and measure the current again. Then red probe back to VΩ.</li>
+        <li>Extra: replace one 10 kΩ with the <strong>1 kΩ</strong>. Predict 10 kΩ ∥ 1 kΩ, then measure it in Ω mode.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>Two 10 kΩ in parallel: about <strong>5 kΩ</strong>. Total current about <strong>1 mA</strong>; with one resistor removed, about <strong>0.5 mA</strong>. Each path takes 0.5 mA and they add up at row 20: that is the current law.</p>
+          <p>10 kΩ ∥ 1 kΩ: 10 × 1 ÷ 11 ≈ <strong>0.91 kΩ</strong>, smaller than the smallest resistor. The 1 kΩ path takes almost all the current.</p>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 3: Build a voltage divider</h3>
+      <div class="box goal"><p><strong>Goal:</strong> predict and measure the middle-point voltage of a divider for three different bottom resistors.</p></div>
+      <p>Work out all three predictions first with Vout = 5 × R2 ÷ (R1 + R2). R1 is always 10 kΩ.</p>
+      <table>
+        <thead><tr><th>R1 (top)</th><th>R2 (bottom)</th><th>Predicted Vout</th><th>Measured Vout</th></tr></thead>
+        <tbody>
+          <tr><td>10 kΩ</td><td>10 kΩ</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>10 kΩ</td><td>2 kΩ</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>10 kΩ</td><td>100 kΩ</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>Module <strong>off</strong>. R1: <strong>10 kΩ</strong> from the + rail to <strong>row 25</strong>. R2: <strong>10 kΩ</strong> from row 25 to the − rail. Row 25 is the middle point, Vout.</li>
+        <li>Meter on DC voltage. Switch on. Black probe on the − rail, red probe in row 25. Read Vout.</li>
+        <li>Switch off. Replace R2 with the <strong>2 kΩ</strong>. Switch on, measure. Switch off.</li>
+        <li>Replace R2 with the <strong>100 kΩ</strong>. Switch on, measure. Switch off.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>R2 = 10 kΩ: 5 × 10 ÷ 20 = <strong>2.5 V</strong>. Equal resistors split the voltage in half.</p>
+          <p>R2 = 2 kΩ: 5 × 2 ÷ 12 ≈ <strong>0.83 V</strong>. A small bottom resistor pulls Vout towards 0 V.</p>
+          <p>R2 = 100 kΩ: 5 × 100 ÷ 110 ≈ <strong>4.55 V</strong>. A big bottom resistor pushes Vout towards the supply.</p>
+          <p>Your measurements should be within a few %. The output depends only on the ratio of the two resistors.</p>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 4: Load the divider</h3>
+      <div class="box goal"><p><strong>Goal:</strong> see why a divider can make a signal but cannot power anything.</p></div>
+      <ol>
+        <li>Rebuild the <strong>10 kΩ / 10 kΩ</strong> divider. Switch on and check Vout ≈ 2.5 V.</li>
+        <li>Imagine a "load", a part that takes current from Vout. We use a third <strong>10 kΩ</strong> to play that part. Predict Vout when you add it from row 25 to the − rail. (Hint: it is in parallel with R2.)</li>
+        <li>Switch off, add the load, switch on, measure Vout. Switch off.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>R2 ∥ load = 10 kΩ ∥ 10 kΩ = 5 kΩ. Vout = 5 × 5 ÷ (10 + 5) ≈ <strong>1.67 V</strong>. The output dropped by a third as soon as something took current from it.</p>
+          <p>That is why a divider is only used to make a voltage that something <strong>looks at</strong>, like a meter or a microcontroller's input. To power a part at a lower voltage, we use a regulator (lesson 2's power module, PS1 and PS2 on our car).</p>
+          <p>If you have only two 10 kΩ, use the 100 kΩ as the load instead: 10 kΩ ∥ 100 kΩ ≈ 9.1 kΩ, so Vout ≈ 2.38 V. The drop is small because the load takes little current.</p>
+        </div></details>
+      <p><strong>Finished?</strong> Switch the module off and put the multimeter's red probe back in VΩ.</p>
+    </section>
+
+    <h2 id="car">Link to our car: measuring 48 V with a 3.3 V chip</h2>
+    <p>Our car's controller must know the battery voltage, to warn the driver when it gets low. But the microcontroller (an STM32) can only measure voltages between <strong>0 and 3.3 V</strong> on its inputs. Anything higher can damage it. The answer is a voltage divider.</p>
+    <figure>
+      <a href="../figures/lesson03/power-schematic.png"><img src="../figures/lesson03/power-schematic.png" alt="Our motor controller's power schematic. Top right: BUS VOLTAGE SENSE, with R30 100k, R31 100k and R32 10k in series from +48V to GND; the middle point is VBUS_SENSE"></a>
+      <figcaption>Our motor controller's power schematic. The divider is in the box "BUS VOLTAGE SENSE", top right. Click to open full size.</figcaption>
+    </figure>
+    <ol>
+      <li>Find R30, R31 and R32. Which ones form the top of the divider (R1) and which one the bottom (R2)? What is R1 in total?</li>
+      <li>Calculate VBUS_SENSE when the battery is at 48 V.</li>
+      <li>A fully charged battery reaches about 54 V. What does the STM32 read then? Is it still safe?</li>
+      <li>What is the highest battery voltage this divider can measure before VBUS_SENSE reaches 3.3 V?</li>
+      <li>Why did we use 100k resistors and not 1k ones? Think about the current and the power.</li>
+    </ol>
+    <details class="check"><summary>Answers</summary>
+      <div class="answer">
+        <ol>
+          <li>R30 and R31 (100k each) are in series on top: R1 = 200 kΩ. R32 (10 kΩ) is the bottom resistor, R2. VBUS_SENSE is the middle point.</li>
+          <li>48 × 10 ÷ (200 + 10) = 48 ÷ 21 ≈ <strong>2.29 V</strong>.</li>
+          <li>54 ÷ 21 ≈ <strong>2.57 V</strong>. Still below 3.3 V: safe.</li>
+          <li>3.3 × 21 ≈ <strong>69 V</strong>. That margin protects the STM32 even if the battery voltage jumps for a moment.</li>
+          <li>With 100k, the current is 48 V ÷ 210 kΩ ≈ 0.23 mA, about 11 mW: the divider barely drains the battery. With 1k resistors (21 kΩ total) it would take 2.3 mA and 110 mW, all the time, just to measure. Large values waste less, and the STM32's input takes almost no current, so it does not load the divider (Activity 4). Splitting the top into two 100k resistors also shares the 46 V between two small parts instead of one.</li>
+        </ol>
+      </div></details>
+
+    <nav class="lesson-nav">
+      <a href="lesson03-theory.html">← Theory</a>
+      <a class="next" href="lesson03-quiz.html">Next: Quiz →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

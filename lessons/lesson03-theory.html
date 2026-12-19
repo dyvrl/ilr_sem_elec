@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 3 · Theory: Series, parallel and the voltage divider · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 3 of 26</p>
+    <h1>Lesson 3: Series, parallel and the voltage divider</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson03.html"><span class="step">1</span> Overview</a>
+      <a href="lesson03-theory.html" class="current" aria-current="page"><span class="step">2</span> Theory</a>
+      <a href="lesson03-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson03-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson03-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="theory">Combining resistors</h2>
+    <p>Real circuits have many parts. There are only two basic ways to connect two of them: <strong>in series</strong> (one after the other) or <strong>in parallel</strong> (side by side). Every circuit, including our motor controller, is built from these two patterns.</p>
+    <figure>
+      <img src="../figures/lesson03/series-parallel.svg" alt="Left: two resistors in series, same current, resistances add. Right: two resistors in parallel, same voltage, the current splits">
+      <figcaption>Series and parallel: what stays the same and what adds up.</figcaption>
+    </figure>
+
+    <h3>Series: the resistances add</h3>
+    <p>In series, the current has to go through R1 <strong>and then</strong> R2. It meets both obstacles, so the total resistance is bigger than either one:</p>
+    <p class="formula"><span class="r">R</span> = <span class="r">R1</span> + <span class="r">R2</span></p>
+    <ul>
+      <li>The <strong>current is the same</strong> in both (one loop, one current: lesson 1).</li>
+      <li>The <strong>voltage is shared</strong>: each resistor takes V = I × R, so the bigger resistor takes the bigger share.</li>
+    </ul>
+    <p class="calc">1 kΩ + 2 kΩ in series on 5 V: R = 3 kΩ, I = 5 ÷ 3 ≈ 1.67 mA, V1 = 1.67 V, V2 = 3.33 V, and 1.67 + 3.33 = 5 V</p>
+
+    <h3>Parallel: the current splits</h3>
+    <p>In parallel, both resistors connect to the same two points. The current has <strong>two paths</strong> to choose from, so more current flows in total, and the total resistance is <strong>smaller</strong> than either one.</p>
+    <p class="formula"><span class="r">R</span> = <span class="r">R1</span> × <span class="r">R2</span> ÷ (<span class="r">R1</span> + <span class="r">R2</span>)</p>
+    <ul>
+      <li>The <strong>voltage is the same</strong> across both (lesson 1: "in parallel, across").</li>
+      <li>The <strong>current splits</strong>: each resistor takes I = V ÷ R, so the <strong>smaller</strong> resistor takes the bigger share.</li>
+      <li>Two equal resistors in parallel give exactly half: 10 kΩ ∥ 10 kΩ = 5 kΩ. (The sign ∥ means "in parallel with".)</li>
+    </ul>
+    <p class="calc">10 kΩ ∥ 10 kΩ on 5 V: each takes 5 V ÷ 10 kΩ = 0.5 mA, total 1 mA, and 5 V ÷ 1 mA = 5 kΩ</p>
+    <p>A quick check: the total in parallel is always <strong>smaller than the smallest</strong> resistor. 10 kΩ ∥ 1 kΩ = 10 × 1 ÷ 11 ≈ 0.91 kΩ.</p>
+
+    <h3>Kirchhoff's two laws</h3>
+    <p>Two rules hold in every circuit, however complicated. You already met both in lesson 1. They carry the name of Gustav Kirchhoff, who wrote them down in 1845.</p>
+    <div class="box goal">
+      <p><strong>Current law:</strong> the current flowing <strong>into</strong> a point equals the current flowing <strong>out</strong> of it. Nothing piles up and nothing disappears. (Parallel: I = I1 + I2.)</p>
+      <p><strong>Voltage law:</strong> going round any closed loop, the voltages of the parts add up to the supply voltage. (Series: V1 + V2 = V.)</p>
+    </div>
+
+    <h3>The voltage divider</h3>
+    <p>Two resistors in series across a supply share its voltage. Take a wire from the <strong>middle point</strong> and you get a smaller voltage, set by the two resistors. That is a <strong>voltage divider</strong>, one of the most useful circuits in electronics.</p>
+    <figure>
+      <img src="../figures/lesson03/voltage-divider.svg" alt="Voltage divider: Vin at the top, R1, the middle point Vout, R2, then 0 V. Vout = Vin × R2 ÷ (R1 + R2)">
+      <figcaption>A voltage divider. R1 is on top (towards the supply), R2 at the bottom (towards 0 V).</figcaption>
+    </figure>
+    <p class="formula">Vout = Vin × <span class="r">R2</span> ÷ (<span class="r">R1</span> + <span class="r">R2</span>)</p>
+    <p>Where does it come from? The current through both is I = Vin ÷ (R1 + R2) (series). Vout is the voltage across R2, so Vout = I × R2. Put the two together and you get the formula.</p>
+    <ul>
+      <li><strong>R1 = R2:</strong> Vout is exactly half of Vin.</li>
+      <li><strong>R2 much smaller than R1:</strong> Vout is close to 0 V.</li>
+      <li><strong>R2 much bigger than R1:</strong> Vout is close to Vin.</li>
+      <li>Only the <strong>ratio</strong> matters: 1k and 1k give the same 2.5 V as 100k and 100k.</li>
+    </ul>
+
+    <h3>A divider is not a power supply</h3>
+    <p>If you connect something to Vout that takes current, that something is <strong>in parallel with R2</strong>. The bottom resistance gets smaller, and Vout drops. A divider is good for making a <strong>signal</strong> that a meter or a microcontroller only <strong>looks at</strong> (they take almost no current). It is bad for powering anything. You will test this in Activity 4.</p>
+
+    <h3>Check yourself</h3>
+    <p>Think of your answer first, then open it to check.</p>
+    <details class="check"><summary>1. 330 Ω, 1 kΩ and 2 kΩ in series. What is the total resistance?</summary>
+      <div class="answer"><p>0.33 + 1 + 2 = <strong>3.33 kΩ</strong>.</p></div></details>
+    <details class="check"><summary>2. Two 2 kΩ resistors in parallel. What is the total?</summary>
+      <div class="answer"><p>Two equal resistors in parallel give half: <strong>1 kΩ</strong>. With the formula: 2 × 2 ÷ (2 + 2) = 1 kΩ.</p></div></details>
+    <details class="check"><summary>3. 3 mA flows into a point. 1 mA leaves by one wire. How much leaves by the other?</summary>
+      <div class="answer"><p>Current law: in = out, so <strong>2 mA</strong>.</p></div></details>
+    <details class="check"><summary>4. A divider with R1 = 1 kΩ and R2 = 2 kΩ on 9 V. What is Vout?</summary>
+      <div class="answer"><p>9 × 2 ÷ (1 + 2) = <strong>6 V</strong>.</p></div></details>
+    <details class="check"><summary>5. You need 2.5 V from 5 V. Which two kit resistors could you use?</summary>
+      <div class="answer"><p>Any two <strong>equal</strong> resistors: 1k and 1k, 10k and 10k, 100k and 100k. Larger values waste less current: 10k and 10k take only 0.25 mA.</p></div></details>
+
+    <nav class="lesson-nav">
+      <a href="lesson03.html">← Overview</a>
+      <a class="next" href="lesson03-activities.html">Next: Activities →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

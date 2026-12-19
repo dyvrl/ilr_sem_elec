@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1 · Theory: Voltage, current and resistance · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 1 of 26</p>
+    <h1>Lesson 1: Voltage, current and resistance</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson01.html"><span class="step">1</span> Overview</a>
+      <a href="lesson01-theory.html" class="current" aria-current="page"><span class="step">2</span> Theory</a>
+      <a href="lesson01-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson01-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson01-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="theory">Theory: what is electricity doing in a circuit?</h2>
+    <p>Electricity is the movement of tiny charged particles called electrons through a material. Three quantities describe what happens: voltage pushes, current flows, resistance holds back. Read this section slowly: everything else in the course is built on it.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/wcsos_xH8pU" title="Video: voltage, current and resistance" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <p class="small">Watch this short video first: it sums up the whole lesson. If it does not play here, <a href="https://www.youtube.com/watch?v=wcsos_xH8pU" target="_blank" rel="noopener">open it on YouTube</a>.</p>
+
+    <h3>Charge and current</h3>
+    <p>Metals like copper are full of electrons that can move freely. When they all drift in the same direction, we have an <strong>electric current</strong>. Current is how much charge passes a point every second.</p>
+    <ul>
+      <li>Symbol in formulas: <strong>I</strong></li>
+      <li>Unit: the <strong>ampere</strong>, written <strong>A</strong> ("amps")</li>
+      <li>An LED needs about 0.01 A. Our car's motor takes about 4 A when cruising. A phone charger gives about 2 A.</li>
+    </ul>
+    <p>By convention, we draw current flowing <strong>from + to −</strong> outside the battery. (The electrons actually move the other way. Engineers chose the direction before electrons were discovered, and it does not matter for any calculation.)</p>
+
+    <h3>Voltage</h3>
+    <p>Current only flows if something pushes it. That push is the <strong>voltage</strong>: the difference in electrical "pressure" between two points.</p>
+    <ul>
+      <li>Symbol: <strong>V</strong> (sometimes U)</li>
+      <li>Unit: the <strong>volt</strong>, written <strong>V</strong></li>
+      <li>A AA battery gives 1.5 V, a 9 V battery 9 V, a USB port 5 V, our car's battery 48 V.</li>
+    </ul>
+    <p>Voltage is always measured <strong>between two points</strong>. "The voltage at this wire" really means "between this wire and a reference point", usually the battery's negative terminal, which we call <strong>GND</strong> (ground) or <strong>0 V</strong>.</p>
+
+    <h3>Resistance</h3>
+    <p>Every material resists current a little or a lot. <strong>Resistance</strong> tells you how hard it is for current to get through.</p>
+    <ul>
+      <li>Symbol: <strong>R</strong></li>
+      <li>Unit: the <strong>ohm</strong>, written <strong>Ω</strong> (the Greek letter omega)</li>
+      <li>Copper wire: almost 0 Ω. Our LED's resistor: 1000 Ω. Air or plastic: so large that almost no current flows (insulators).</li>
+    </ul>
+    <p>A <strong>resistor</strong> is a small component made to have one exact resistance. We use it to limit current, so that parts like LEDs do not burn out.</p>
+
+    <h3>The water analogy</h3>
+    <p>If the words feel abstract, imagine water in pipes:</p>
+    <table>
+      <thead><tr><th>Electricity</th><th>Water</th></tr></thead>
+      <tbody>
+        <tr><td>Battery</td><td>Pump</td></tr>
+        <tr><td>Voltage (V)</td><td>Water pressure from the pump</td></tr>
+        <tr><td>Current (A)</td><td>Litres of water per second flowing in the pipe</td></tr>
+        <tr><td>Resistance (Ω)</td><td>A narrow section of pipe</td></tr>
+        <tr><td>Wire</td><td>Wide pipe</td></tr>
+        <tr><td>Switch</td><td>Tap</td></tr>
+      </tbody>
+    </table>
+    <p>More pressure pushes more water. A narrower pipe lets less water through. Electricity behaves the same way: <strong>more voltage means more current, more resistance means less current.</strong> In the next lesson you will learn the exact formula (Ohm's law).</p>
+
+    <h3>A circuit must be a closed loop</h3>
+    <p>Current only flows when there is a complete path from the battery's + terminal, through the components, and back to the battery's − terminal. Break the loop anywhere (an open switch, a loose wire, a component in the wrong row of the breadboard) and the current stops <strong>everywhere</strong> in the loop at once.</p>
+    <p>Two rules follow from this, and you will check both today:</p>
+    <ul>
+      <li><strong>The current is the same at every point of a single loop.</strong> Whatever goes out of the battery comes back into it.</li>
+      <li><strong>The voltages around a loop add up to the battery voltage.</strong> The battery's push is shared between the parts.</li>
+    </ul>
+    <p>A path that goes from + back to − with <strong>no</strong> resistance in it is a <strong>short circuit</strong>: the current becomes huge and things get very hot. That is why safety rule 2 exists.</p>
+
+    <h3>Units and prefixes</h3>
+    <p>Electronics uses very small and very large numbers, so we use prefixes:</p>
+    <table>
+      <thead><tr><th>Prefix</th><th>Symbol</th><th>Multiply by</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>mega</td><td>M</td><td>1,000,000</td><td>1 MΩ = 1,000,000 Ω</td></tr>
+        <tr><td>kilo</td><td>k</td><td>1,000</td><td>4.7 kΩ = 4,700 Ω</td></tr>
+        <tr><td>(none)</td><td></td><td>1</td><td>9 V</td></tr>
+        <tr><td>milli</td><td>m</td><td>0.001</td><td>20 mA = 0.020 A</td></tr>
+        <tr><td>micro</td><td>µ</td><td>0.000 001</td><td>100 µA = 0.0001 A</td></tr>
+      </tbody>
+    </table>
+    <p>On schematics, the prefix often replaces the decimal point: <strong>4k7</strong> means 4.7 kΩ and <strong>100R</strong> means 100 Ω. This avoids a tiny dot getting lost when a drawing is printed.</p>
+
+    <h3>Check yourself</h3>
+    <p>Think of your answer first, then open it to check.</p>
+    <details class="check"><summary>1. What are the unit symbols for voltage, current and resistance?</summary>
+      <div class="answer"><p>Volt (V), ampere (A), ohm (Ω).</p></div></details>
+    <details class="check"><summary>2. Convert 0.015 A to mA, and 2.2 kΩ to Ω.</summary>
+      <div class="answer"><p>15 mA and 2,200 Ω.</p></div></details>
+    <details class="check"><summary>3. In the water analogy, what does a resistor correspond to?</summary>
+      <div class="answer"><p>A narrow section of pipe that limits how much water can flow.</p></div></details>
+    <details class="check"><summary>4. A wire comes loose in a circuit with one loop. What happens to the current in the rest of the circuit?</summary>
+      <div class="answer"><p>It stops everywhere. The loop is broken, so no current can flow anywhere in it.</p></div></details>
+    <details class="check"><summary>5. What does 10k mean on a schematic?</summary>
+      <div class="answer"><p>A 10 kΩ resistor, which is 10,000 Ω.</p></div></details>
+
+
+    <h2 id="tools">Your tools</h2>
+    <p>Read how each part works before you use it in the activities.</p>
+
+    <h3>The breadboard</h3>
+    <p>A breadboard lets you build circuits without soldering. Under the holes, metal strips connect certain holes together.</p>
+    <figure>
+      <img src="../figures/lesson01/breadboard-connections.jpg" alt="Breadboard connections: each numbered strip of 5 holes (A to E, F to J) is connected; the red and blue rails run along the top and bottom edges">
+      <figcaption>Which holes are connected inside the breadboard. Image made with Fritzing.</figcaption>
+    </figure>
+    <p>In this picture, every line joining dots shows holes that are connected inside the board. The short black strips are numbered 1 to 30: in this page we call each numbered strip a <strong>row</strong> (row 10 = the strip marked 10, holes A to E). The long red and blue lines at the top and bottom are the power <strong>rails</strong>.</p>
+    <ul>
+      <li><strong>The middle area:</strong> each short <strong>row of 5 holes</strong> (labelled a to e, and f to j) is connected inside. Two legs pushed into the same row of 5 are connected. Two legs in different rows are <strong>not</strong> connected.</li>
+      <li><strong>The groove in the middle</strong> separates the a to e side from the f to j side. They are not connected across it.</li>
+      <li><strong>The long rails on the edges</strong>, marked with a red + line and a blue − line, run the whole length of the board. We plug the battery into them so that power is available everywhere.</li>
+      <li>On some boards the rails are split in the middle. If something does not work, check with the multimeter (continuity mode, below).</li>
+    </ul>
+
+    <h3>Resistors</h3>
+    <p>A resistor has two legs and no direction: it works either way round. Its value is printed as coloured bands. Read from the side where the bands are closest together; the gold band (tolerance) goes on the right.</p>
+    <table>
+      <thead><tr><th>Value</th><th>Band colours</th></tr></thead>
+      <tbody>
+        <tr><td>1 kΩ</td><td>brown, black, red, gold</td></tr>
+        <tr><td>2 kΩ</td><td>red, black, red, gold</td></tr>
+        <tr><td>10 kΩ</td><td>brown, black, orange, gold</td></tr>
+        <tr><td>100 kΩ</td><td>brown, black, yellow, gold</td></tr>
+      </tbody>
+    </table>
+    <p>The first two bands are digits, the third is the number of zeros to add: brown, black, red = 1, 0, two zeros = 1000 Ω. If you are not sure, measure it with the multimeter in Ω mode.</p>
+    <figure>
+      <img src="../figures/lesson01/resistor-colour-code.png" alt="Resistor colour code chart with 3, 4, 5 and 6 band examples">
+      <figcaption>Resistor colour code chart. Source: resistorguide.com.</figcaption>
+    </figure>
+    <p><strong>How to use the chart (4-band resistor, the kind in your kit):</strong></p>
+    <ol>
+      <li>Hold the resistor so the gold or silver band is on the <strong>right</strong>. There is a slightly bigger gap before it.</li>
+      <li><strong>Band 1</strong> and <strong>band 2</strong> are the first two digits: read them in the "Significant figures" columns.</li>
+      <li><strong>Band 3</strong> is the multiplier: read it in the "Multiply" column.</li>
+      <li><strong>Band 4</strong> is the tolerance: how far the real value may be from the printed one (gold = ±5 %).</li>
+      <li>Value = (digit 1, digit 2) × multiplier.</li>
+    </ol>
+    <p><strong>Example from the chart:</strong> grey, red, orange, gold = 8, 2, × 1k = 82 kΩ, ±5 %.</p>
+    <p>Resistors with <strong>5 bands</strong> (often blue body, more precise) have three digit bands before the multiplier: brown, black, black, red, brown = 1, 0, 0, × 100 = 10,000 Ω = 10 kΩ, ±1 %.</p>
+    <p><strong>Practice:</strong> work out these values, then check each answer.</p>
+    <details class="check"><summary>1. Red, red, brown, gold</summary>
+      <div class="answer"><p>2, 2, × 10 = 220 Ω, ±5 %.</p></div></details>
+    <details class="check"><summary>2. Green, blue, red, gold</summary>
+      <div class="answer"><p>5, 6, × 100 = 5,600 Ω = 5.6 kΩ (written 5k6 on a schematic), ±5 %.</p></div></details>
+    <details class="check"><summary>3. Yellow, violet, orange, gold</summary>
+      <div class="answer"><p>4, 7, × 1k = 47 kΩ, ±5 %.</p></div></details>
+    <details class="check"><summary>4. Brown, black, green, gold</summary>
+      <div class="answer"><p>1, 0, × 100k = 1,000,000 Ω = 1 MΩ, ±5 %.</p></div></details>
+    <details class="check"><summary>5. A 1 kΩ resistor with gold tolerance: between which values can its real resistance be?</summary>
+      <div class="answer"><p>±5 % of 1000 Ω is 50 Ω, so between 950 Ω and 1050 Ω. Measure your 1 kΩ resistor with the multimeter in Ω mode and check it is in this range.</p></div></details>
+
+    <h3>The LED</h3>
+    <p>An LED (light-emitting diode) lights up when current flows through it, but <strong>only in one direction</strong>.</p>
+    <ul>
+      <li>The <strong>long leg</strong> is the <strong>+</strong> side (called the anode). It goes towards the battery's +.</li>
+      <li>The <strong>short leg</strong> is the <strong>−</strong> side (called the cathode). The LED's rim also has a flat edge on this side.</li>
+      <li>An LED connected straight to a battery takes far too much current and dies in a fraction of a second. <strong>Always put a resistor in series with an LED.</strong></li>
+      <li>An LED put in backwards does not break here: it simply stays dark. Turn it round.</li>
+    </ul>
+
+    <h3>The multimeter</h3>
+    <p>The multimeter measures voltage, current and resistance. Models differ slightly, so compare your meter with this description.</p>
+    <ul>
+      <li><strong>Black probe:</strong> always in the socket marked <strong>COM</strong>.</li>
+      <li><strong>Red probe:</strong> in the socket marked <strong>VΩ</strong> (for voltage and resistance) or <strong>mA</strong> (for small currents). Leave it in VΩ unless you are measuring current.</li>
+      <li><strong>The dial:</strong> choose what to measure. <strong>V with a straight line</strong> (V⎓ or DCV) is DC voltage. <strong>A or mA with a straight line</strong> is DC current. <strong>Ω</strong> is resistance. The symbol that looks like a sound wave or diode is <strong>continuity</strong>: the meter beeps when its two probes are connected.</li>
+      <li>If your meter has ranges (20, 200...), choose the first one larger than what you expect: 20 V for a 9 V battery.</li>
+    </ul>
+    <p><strong>Measuring voltage:</strong> the meter goes <strong>across</strong> a part (in parallel): one probe on each side. Nothing needs to be disconnected.</p>
+    <p><strong>Measuring current:</strong> the meter goes <strong>in the loop</strong> (in series): you open the circuit and let the current flow through the meter. The current has to pass through the meter to be counted, like a turnstile.</p>
+
+    <nav class="lesson-nav">
+      <a href="lesson01.html">← Overview</a>
+      <a class="next" href="lesson01-activities.html">Next: Activities →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

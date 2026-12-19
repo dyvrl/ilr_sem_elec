@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 4 · Quiz: How to read a schematic · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 4 of 26</p>
+    <h1>Lesson 4: How to read a schematic</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson04.html"><span class="step">1</span> Overview</a>
+      <a href="lesson04-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson04-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson04-quiz.html" class="current" aria-current="page"><span class="step">4</span> Quiz</a>
+      <a href="lesson04-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="quiz">Exit quiz</h2>
+    <p>Answer alone, without looking back at the lesson pages. Then check your answers in the next section and count your score. You are ready for lesson 5 when you score 8 or more out of 10 <strong>and</strong> can show, in KiCad, how VBUS_SENSE gets from the Power sheet to U2. Less than 8: re-read the theory for the questions you missed and ask the teacher about anything still unclear.</p>
+    <ol>
+      <li>What does a schematic show, and what does it not show?</li>
+      <li>What kind of part is R12? C5? U3? Q1? J9?</li>
+      <li>Draw (or describe) the symbols of a resistor, a capacitor and a diode.</li>
+      <li>In which direction does current flow through a diode symbol?</li>
+      <li>Two wires cross with a dot. Two others cross without a dot. Which pair is connected?</li>
+      <li>What connects two points that have no wire between them?</li>
+      <li>What is the difference between a net label and a global label?</li>
+      <li>What does +3V3 mean, and what does GND mean?</li>
+      <li>Name three things you look for on the first page of a datasheet.</li>
+      <li>On our board, where does VBUS_SENSE go, and why?</li>
+    </ol>
+
+    <h2 id="quiz-answers">Quiz answers</h2>
+    <details class="check"><summary>Open only after you have finished the quiz</summary>
+      <div class="answer">
+        <ol>
+          <li>It shows the parts and how they are connected. It does not show where they sit on the board, their size or the length of the wires.</li>
+          <li>Resistor, capacitor, chip (or module), transistor, connector.</li>
+          <li>Resistor: a rectangle (or a zigzag). Capacitor: two parallel plates. Diode: a triangle pointing at a bar.</li>
+          <li>In the direction the triangle points, towards the bar.</li>
+          <li>The pair with the dot. Without a dot the wires only cross on the drawing.</li>
+          <li>Giving them the same name: a net label, a global label or a power symbol.</li>
+          <li>A net label connects points on one sheet; a global label connects them on every sheet.</li>
+          <li>+3V3 is the 3.3 V supply. GND is the 0 V reference, the battery's − side.</li>
+          <li>Any three of: what the part is, input voltage range, output or maximum current, pinout, absolute maximum ratings, package.</li>
+          <li>From the divider R30, R31, R32 on the Power sheet to U2 (NUCLEO-F411RE) pin PB0 on the MCU and IO sheet, so the STM32 can measure the battery voltage.</li>
+        </ol>
+      </div></details>
+
+    <h2 id="words">Words to remember</h2>
+    <table>
+      <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Schematic</td><td>The map of a circuit: parts and connections, not positions</td></tr>
+        <tr><td>Symbol</td><td>The drawing that stands for a kind of part</td></tr>
+        <tr><td>Reference designator</td><td>A part's unique name: letter for the kind, number to tell them apart (R12, C5)</td></tr>
+        <tr><td>Value</td><td>The part's size or part number (100k, 33uF 100V, TSR_2-2450N)</td></tr>
+        <tr><td>Net</td><td>All the points connected together: one voltage</td></tr>
+        <tr><td>Net label</td><td>A name on a wire; same name on the same sheet = connected</td></tr>
+        <tr><td>Global label</td><td>A flag-shaped name; same name on any sheet = connected</td></tr>
+        <tr><td>Power symbol</td><td>+5V, +3V3, GND: all with the same name are connected</td></tr>
+        <tr><td>Block, sheet</td><td>A titled group of parts; a page of the schematic</td></tr>
+        <tr><td>Datasheet</td><td>The manufacturer's document with a part's limits, pins and use</td></tr>
+        <tr><td>Pinout</td><td>Which pin of a part does what</td></tr>
+        <tr><td>ERC</td><td>Electrical Rules Check: KiCad's automatic check of a schematic</td></tr>
+        <tr><td>PWR_FLAG</td><td>KiCad symbol that says "power enters this net here"</td></tr>
+        <tr><td>KiCad</td><td>Free program used to draw our schematic and design our board</td></tr>
+      </tbody>
+    </table>
+
+    <nav class="lesson-nav">
+      <a href="lesson04-activities.html">← Activities</a>
+      <a class="next" href="lesson04-cheatsheet.html">Next: Cheat sheet →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

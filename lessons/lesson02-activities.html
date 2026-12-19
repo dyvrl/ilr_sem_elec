@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2 · Activities: Ohm's law and power · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 2 of 26</p>
+    <h1>Lesson 2: Ohm's law and power</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson02.html"><span class="step">1</span> Overview</a>
+      <a href="lesson02-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson02-activities.html" class="current" aria-current="page"><span class="step">3</span> Activities</a>
+      <a href="lesson02-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson02-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="warmup">Warm-up: set up the power module</h2>
+    <ol>
+      <li>Look at the pins under the power module and the + and − marks printed next to them.</li>
+      <li>Push the module onto one end of the breadboard so that each <strong>+</strong> pin goes into a rail with a <strong>red</strong> line and each <strong>−</strong> pin into a rail with a <strong>blue</strong> line.</li>
+      <li>Set <strong>both jumpers to 5V</strong>.</li>
+      <li>Connect the 9 V battery to the module's power socket (or a USB cable if your module has one). Press the on/off button: the module's LED lights.</li>
+      <li>Multimeter on <strong>DC voltage</strong> (20 V range), red probe in <strong>VΩ</strong>. Measure between the + and − rails on <strong>both</strong> sides of the board.</li>
+    </ol>
+    <details class="check"><summary>What you should find</summary>
+      <div class="answer"><p>About <strong>5.0 V</strong> on both sides (anything from 4.9 to 5.1 V is fine). If you read about −5 V, your probes are swapped. Now switch the module off: from here on, rebuild only with the module off.</p></div></details>
+    <details class="stuck"><summary>Stuck? The module's LED does not light, or you read 0 V</summary>
+      <div class="answer">
+        <ul>
+          <li>Is the battery flat? Measure it on its own: below 7 V, the module cannot make 5 V. Ask for a new one.</li>
+          <li>Is the plug pushed fully into the round socket?</li>
+          <li>Press the on/off button once more: it toggles.</li>
+          <li>Are the module's pins really inside the rail holes? Press the module down firmly.</li>
+        </ul>
+      </div></details>
+
+    <h2 id="activities">Activities</h2>
+    <p>Each activity starts with a <strong>prediction</strong>: work out the answer with the formula first, then measure. Comparing the two is how you check your understanding. Always give a value with its unit.</p>
+
+    <section class="activity">
+      <h3>Activity 1: Test Ohm's law</h3>
+      <div class="box goal"><p><strong>Goal:</strong> predict the current through a resistor with I = V ÷ R, then measure it.</p></div>
+      <p>Work out all the predictions before you measure anything. Use the units shortcut: mA = volts ÷ kΩ.</p>
+      <table>
+        <thead><tr><th>Resistor</th><th>Predicted I = 5 V ÷ R</th><th>Measured I</th><th>Measured V across it</th></tr></thead>
+        <tbody>
+          <tr><td>1 kΩ</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>2 kΩ</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>10 kΩ</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>Module <strong>off</strong>. Push one leg of the <strong>1 kΩ</strong> resistor into the + rail and the other into <strong>row 10</strong>.</li>
+        <li>Set the meter to <strong>DC mA</strong> and move the red probe to the <strong>mA</strong> socket.</li>
+        <li>Hold the red probe in row 10 and the black probe in the − rail. The meter closes the loop.</li>
+        <li>Switch the module on, read the current, switch it off.</li>
+        <li>Move the red probe back to <strong>VΩ</strong>, dial on DC voltage. Put a jumper wire from row 10 to the − rail, switch on, and measure the voltage across the resistor (one probe on each leg). Switch off.</li>
+        <li>Repeat with the 2 kΩ and the 10 kΩ resistors.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>Predictions: 1 kΩ → <strong>5 mA</strong>, 2 kΩ → <strong>2.5 mA</strong>, 10 kΩ → <strong>0.5 mA</strong>. Your measurements should be within about 5 % of these. The voltage across each resistor is the full 5 V, because it is the only part in the loop.</p>
+          <p>Small differences come from the resistor's tolerance (±5 % or ±1 %) and the supply not being exactly 5.00 V. Try it: divide your measured V by your measured I. You get the resistor's real value.</p>
+        </div></details>
+      <details class="stuck"><summary>Stuck? The meter shows 0</summary>
+        <div class="answer">
+          <ul>
+            <li>Is the red probe in the <strong>mA</strong> socket and the dial on current?</li>
+            <li>Is the module switched on? Its LED should be lit.</li>
+            <li>Is the resistor's other leg really in the + rail on the side where you measured 5 V?</li>
+          </ul>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 2: Design the LED resistor</h3>
+      <div class="box goal"><p><strong>Goal:</strong> calculate the resistor for a red LED on 5 V at about 10 mA, build it, and check that the LED gets the current you planned.</p></div>
+      <ol>
+        <li>Calculate first: voltage left for the resistor, then the resistance for 10 mA, then the kit value just above it. (The Theory page shows the method.)</li>
+        <li>Predict the current you will really get with that kit resistor.</li>
+        <li>Module <strong>off</strong>. Build the loop: + rail → your resistor → row 10 → LED long leg in row 10, short leg in row 11 → jumper from row 11 to the − rail.</li>
+        <li>Switch on: the LED lights. Measure the voltage across the resistor and across the LED.</li>
+        <li>Switch off. Remove the jumper, put the meter in its place (red probe row 11, black probe − rail, red probe in mA), switch on and measure the current. Switch off and move the red probe back to VΩ.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>Calculation: 5 − 2 = 3 V for the resistor. 3 V ÷ 10 mA = 0.3 kΩ = 300 Ω. The kit value above it is <strong>330 Ω</strong> (orange, orange, brown).</p>
+          <p>Prediction: 3 V ÷ 330 Ω = 3 ÷ 0.33 ≈ <strong>9 mA</strong>.</p>
+          <p>Typical measurements: V_resistor about 3.0 V, V_LED about 2.0 V, I between 8.5 and 9.5 mA. They add up to 5 V, and the measured current matches your prediction. You designed a circuit with a formula and it worked.</p>
+        </div></details>
+      <details class="stuck"><summary>Stuck? The LED does not light</summary>
+        <div class="answer">
+          <ul>
+            <li>Long leg towards the resistor? Turn the LED round.</li>
+            <li>Resistor and long leg in the same row of 5? LED legs in two different rows?</li>
+            <li>Module switched on, jumpers on 5V?</li>
+          </ul>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 3: Where does the power go?</h3>
+      <div class="box goal"><p><strong>Goal:</strong> use your Activity 2 measurements to calculate the power in each part.</p></div>
+      <ol>
+        <li>Power in the resistor: P = V_resistor × I.</li>
+        <li>Power in the LED: P = V_LED × I.</li>
+        <li>Power from the supply: P = 5 V × I.</li>
+        <li>Add the first two. Compare with the third.</li>
+        <li>Is the 330 Ω resistor safe? Compare its power with its ¼ W (250 mW) rating.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>With 9 mA: resistor 3 V × 9 mA = <strong>27 mW</strong>, LED 2 V × 9 mA = <strong>18 mW</strong>, supply 5 V × 9 mA = <strong>45 mW</strong>. The parts share the supply's power exactly: 27 + 18 = 45 mW. Energy is never lost, only turned into light and heat.</p>
+          <p>27 mW is about a tenth of the 250 mW rating: the resistor stays cold. Notice that the resistor uses <strong>more</strong> power than the LED. It is the price of using a resistor to set the current.</p>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 4: Feel the heat</h3>
+      <div class="box goal"><p><strong>Goal:</strong> see that a resistor really turns power into heat, and that the power grows quickly as the resistance gets smaller.</p></div>
+      <div class="box warn"><p>Use only the <strong>220 Ω</strong> and <strong>1 kΩ</strong> resistors here. Never put the 10 Ω or 100 Ω resistor straight across the rails.</p></div>
+      <ol>
+        <li>Predict the current and power for a 1 kΩ and for a 220 Ω resistor straight across 5 V.</li>
+        <li>Module <strong>off</strong>. Put the <strong>1 kΩ</strong> resistor straight between the + rail and the − rail. Switch on, wait one minute, then touch it briefly with the back of a finger. Switch off.</li>
+        <li>Replace it with the <strong>220 Ω</strong> resistor. Switch on, measure the current with the meter in the loop, wait one minute and touch it the same way. Switch off and let it cool.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>1 kΩ: 5 mA, 5 V × 5 mA = <strong>25 mW</strong>. You feel nothing.</p>
+          <p>220 Ω: 5 V ÷ 0.22 kΩ ≈ <strong>23 mA</strong>, 5 V × 23 mA ≈ <strong>114 mW</strong>. It feels clearly warm. That is still under half its ¼ W rating, so it is fine, but you can already feel the heat.</p>
+          <p>A 100 Ω resistor would take 250 mW, its full rating, and get too hot to touch. A 10 Ω resistor would take 2.5 W, ten times its rating, and burn.</p>
+        </div></details>
+      <p><strong>Finished?</strong> Switch the module off and put the multimeter's red probe back in VΩ.</p>
+    </section>
+
+    <h2 id="car">Link to our car: how much power?</h2>
+    <p>Power is how we size everything on the car: the motor, the wires, the fuses. The same two formulas you used on your 45 mW LED circuit work for our 200 W motor.</p>
+    <figure>
+      <a href="../figures/lesson02/power-schematic.png"><img src="../figures/lesson02/power-schematic.png" alt="Our motor controller's power schematic: 48 V input J1, fuse F1 2 A before the 48 V to 12 V supply, 12 V to 5 V supply, bus voltage sense, power LEDs, test points and status LEDs"></a>
+      <figcaption>Our motor controller's power schematic. Click it to open it full size.</figcaption>
+    </figure>
+    <ol>
+      <li><strong>The motor.</strong> When cruising, our motor runs from the 48 V battery and takes about 4 A. What power does it use?</li>
+      <li><strong>Fuse F1.</strong> Find F1 in the box "+48V to +12V". Its value is 2 A: it melts if more than 2 A flows through it. What is the most power that can flow through F1 at 48 V?</li>
+      <li><strong>The 48 V power LED.</strong> Find R33 and D3 in the box "POWER LEDS". The LED (about 2 V) and R33 (100k) are in series across 48 V. What current flows? What power does R33 turn into heat?</li>
+      <li><strong>Why 100k?</strong> What would happen with a 1 kΩ resistor in place of R33?</li>
+    </ol>
+    <details class="check"><summary>Answers</summary>
+      <div class="answer">
+        <ol>
+          <li>P = V × I = 48 V × 4 A ≈ <strong>200 W</strong>. That is the motor's rating: 200 W.</li>
+          <li>P = 48 V × 2 A = <strong>96 W</strong>. F1 only protects the small 48 V to 12 V supply that feeds the electronics. The motor's current does not go through F1, otherwise 2 A would be far too small.</li>
+          <li>R33 gets 48 − 2 = 46 V. I = 46 V ÷ 100 kΩ = <strong>0.46 mA</strong>, enough for a visible glow. P = 46 V × 0.46 mA ≈ <strong>21 mW</strong>: cold.</li>
+          <li>I = 46 V ÷ 1 kΩ = 46 mA, so P = 46 V × 46 mA ≈ 2.1 W. That would burn the resistor (and the LED, which wants about 10 mA at most). On 48 V, the resistance has to be large.</li>
+        </ol>
+      </div></details>
+
+    <nav class="lesson-nav">
+      <a href="lesson02-theory.html">← Theory</a>
+      <a class="next" href="lesson02-quiz.html">Next: Quiz →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1 · Quiz: Voltage, current and resistance · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 1 of 26</p>
+    <h1>Lesson 1: Voltage, current and resistance</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson01.html"><span class="step">1</span> Overview</a>
+      <a href="lesson01-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson01-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson01-quiz.html" class="current" aria-current="page"><span class="step">4</span> Quiz</a>
+      <a href="lesson01-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="quiz">Exit quiz</h2>
+    <p>Answer alone, without looking back at the lesson pages. Then check your answers in the next section and count your score. You are ready for lesson 2 when you score 8 or more out of 10 <strong>and</strong> can explain, without notes, why the current is the same before and after the LED. Less than 8: re-read the theory for the questions you missed and ask the teacher about anything still unclear.</p>
+    <ol>
+      <li>What is the unit of current, and its symbol?</li>
+      <li>A battery is 9 V. What does the "9 V" tell you: the push or the flow?</li>
+      <li>Write 0.007 A in mA.</li>
+      <li>Write 4k7 in ohms.</li>
+      <li>Why must an LED always have a resistor in series?</li>
+      <li>You measure a voltage: do you put the meter across the part or inside the loop?</li>
+      <li>After measuring a current, what must you do with the red probe, and why?</li>
+      <li>In your circuit, V_battery = 9.0 V and V_LED = 2.0 V. What is V_resistor?</li>
+      <li>You measured 7 mA after the LED. How much current flows into the resistor?</li>
+      <li>On our schematic, what is J1 and what connects to it?</li>
+    </ol>
+
+    <h2 id="quiz-answers">Quiz answers</h2>
+    <details class="check"><summary>Open only after you have finished the quiz</summary>
+      <div class="answer">
+        <ol>
+          <li>The ampere, symbol A.</li>
+          <li>The push: voltage is the electrical pressure between the two terminals.</li>
+          <li>7 mA.</li>
+          <li>4,700 Ω.</li>
+          <li>Without a resistor the current would be far too large and the LED would burn out almost instantly. The resistor limits the current.</li>
+          <li>Across the part (in parallel), one probe on each side.</li>
+          <li>Move it back to the VΩ socket, because a meter left on the current socket acts as a short circuit the next time you try to measure a voltage.</li>
+          <li>7.0 V, because the voltages around the loop add up to the battery voltage: 9.0 − 2.0 = 7.0 V.</li>
+          <li>7 mA, because the current is the same everywhere in a single loop.</li>
+          <li>J1 is a terminal block (screw connector). The car's 48 V battery connects to it: + to +48V, − to GND.</li>
+        </ol>
+      </div></details>
+
+
+    <h2 id="words">Words to remember</h2>
+    <table>
+      <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Current (I, ampere A)</td><td>The flow of charge: how much passes a point every second</td></tr>
+        <tr><td>Voltage (V, volt V)</td><td>The push between two points that makes current flow</td></tr>
+        <tr><td>Resistance (R, ohm Ω)</td><td>How much a part holds back the current</td></tr>
+        <tr><td>Resistor</td><td>A component made to have one exact resistance</td></tr>
+        <tr><td>Circuit, loop</td><td>A closed path from + through parts back to −</td></tr>
+        <tr><td>Short circuit</td><td>A path from + to − with almost no resistance: dangerous</td></tr>
+        <tr><td>GND, 0 V</td><td>The reference point, usually the battery's − terminal</td></tr>
+        <tr><td>In series</td><td>One after the other in the same loop: same current</td></tr>
+        <tr><td>In parallel, across</td><td>Connected to the same two points: same voltage</td></tr>
+        <tr><td>LED, anode, cathode</td><td>Light-emitting diode; its + leg (long) and − leg (short)</td></tr>
+        <tr><td>Terminal block</td><td>A screw connector for thick cables</td></tr>
+      </tbody>
+    </table>
+
+    <nav class="lesson-nav">
+      <a href="lesson01-activities.html">← Activities</a>
+      <a class="next" href="lesson01-cheatsheet.html">Next: Cheat sheet →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

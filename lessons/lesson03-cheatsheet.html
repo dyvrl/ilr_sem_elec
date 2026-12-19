@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 3 · Cheat sheet: Series, parallel and the voltage divider · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="meta">Phase 1 · Lesson 3 of 26</p>
+    <h1>Lesson 3: Series, parallel and the voltage divider</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson03.html"><span class="step">1</span> Overview</a>
+      <a href="lesson03-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson03-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson03-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson03-cheatsheet.html" class="current" aria-current="page"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <div class="cheat">
+      <div class="cheat-title">
+        <strong>Cheat sheet · Lesson 3</strong>
+        <span>Series · parallel · Kirchhoff · voltage divider</span>
+      </div>
+
+      <!-- Series -->
+      <section class="card">
+        <h3>Series</h3>
+        <svg viewBox="0 0 220 60" class="fig" role="img" aria-label="Two resistors one after the other">
+          <line x1="5" y1="30" x2="215" y2="30" stroke="#1f2937" stroke-width="2"/>
+          <rect x="45" y="18" width="50" height="24" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="70" y="35" font-size="12" text-anchor="middle" font-weight="700" fill="#15803d">R1</text>
+          <rect x="125" y="18" width="50" height="24" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="150" y="35" font-size="12" text-anchor="middle" font-weight="700" fill="#15803d">R2</text>
+        </svg>
+        <p class="bigeq"><b class="cr">R = R1 + R2</b></p>
+        <ul class="tight">
+          <li><b>Same current</b> in both.</li>
+          <li>Voltages <b>add up</b>; bigger R takes more V.</li>
+          <li>Total is <b>bigger</b>: 1k + 2k = 3k.</li>
+        </ul>
+      </section>
+
+      <!-- Parallel -->
+      <section class="card">
+        <h3>Parallel ∥</h3>
+        <svg viewBox="0 0 220 60" class="fig" role="img" aria-label="Two resistors side by side">
+          <path d="M5 30H45V10H175V30H215M45 30V50H175V30" fill="none" stroke="#1f2937" stroke-width="2"/>
+          <rect x="85" y="0" width="50" height="20" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="110" y="14" font-size="11" text-anchor="middle" font-weight="700" fill="#15803d">R1</text>
+          <rect x="85" y="40" width="50" height="20" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="110" y="54" font-size="11" text-anchor="middle" font-weight="700" fill="#15803d">R2</text>
+        </svg>
+        <p class="bigeq" style="font-size:1.25rem"><b class="cr">R = R1 × R2 ÷ (R1 + R2)</b></p>
+        <ul class="tight">
+          <li><b>Same voltage</b> across both.</li>
+          <li>Current <b>splits</b>; smaller R takes more I.</li>
+          <li>Total is <b>smaller than the smallest</b>. Two equal: half. 10k ∥ 10k = 5k.</li>
+        </ul>
+      </section>
+
+      <!-- Kirchhoff -->
+      <section class="card span2">
+        <h3>Kirchhoff's two laws</h3>
+        <div class="two">
+          <div class="kl">
+            <svg viewBox="0 0 200 90" class="fig" role="img" aria-label="Current law: 3 mA in, 1 mA and 2 mA out">
+              <defs><marker id="k1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs>
+              <circle cx="100" cy="45" r="6" fill="#1f2937"/>
+              <path d="M15 45H90" stroke="#c2410c" stroke-width="2.5" marker-end="url(#k1)"/><text x="45" y="38" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">3 mA</text>
+              <path d="M106 42L180 12" stroke="#c2410c" stroke-width="2.5" marker-end="url(#k1)"/><text x="165" y="40" font-size="13" font-weight="700" fill="#c2410c">1 mA</text>
+              <path d="M106 48L180 78" stroke="#c2410c" stroke-width="2.5" marker-end="url(#k1)"/><text x="125" y="85" font-size="13" font-weight="700" fill="#c2410c">2 mA</text>
+            </svg>
+            <p class="label"><b>Current law:</b> in = out at every point</p>
+          </div>
+          <div class="kl">
+            <svg viewBox="0 0 200 90" class="fig" role="img" aria-label="Voltage law: 9 V battery, 6 V and 3 V across the parts">
+              <rect x="20" y="10" width="160" height="70" rx="6" fill="none" stroke="#1f2937" stroke-width="2"/>
+              <rect x="5" y="32" width="30" height="26" rx="3" fill="#eff6ff" stroke="#2563eb"/><text x="20" y="50" font-size="11" text-anchor="middle" font-weight="700" fill="#2563eb">9 V</text>
+              <rect x="80" y="0" width="44" height="20" rx="3" fill="#f0fdf4" stroke="#15803d"/><text x="102" y="14" font-size="11" text-anchor="middle" font-weight="700" fill="#15803d">6 V</text>
+              <rect x="165" y="32" width="30" height="26" rx="3" fill="#fef2f2" stroke="#b91c1c"/><text x="180" y="50" font-size="11" text-anchor="middle" font-weight="700" fill="#b91c1c">3 V</text>
+              <text x="100" y="52" font-size="13" text-anchor="middle" fill="#1f2937">6 + 3 = 9 V</text>
+            </svg>
+            <p class="label"><b>Voltage law:</b> around a loop, parts add up to the supply</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divider -->
+      <section class="card span2">
+        <h3>Voltage divider</h3>
+        <div class="two">
+          <svg viewBox="0 0 220 170" class="fig" style="max-height:150px" role="img" aria-label="Divider: Vin, R1, Vout middle point, R2, 0 V">
+            <line x1="70" y1="10" x2="70" y2="160" stroke="#1f2937" stroke-width="2"/>
+            <text x="82" y="16" font-size="13" font-weight="700" fill="#2563eb">Vin</text>
+            <rect x="56" y="25" width="28" height="45" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="92" y="52" font-size="13" font-weight="700" fill="#15803d">R1 top</text>
+            <line x1="70" y1="85" x2="140" y2="85" stroke="#c2410c" stroke-width="2"/><circle cx="140" cy="85" r="4" fill="#fff" stroke="#c2410c" stroke-width="2"/><text x="150" y="90" font-size="13" font-weight="700" fill="#c2410c">Vout</text>
+            <rect x="56" y="100" width="28" height="45" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="92" y="127" font-size="13" font-weight="700" fill="#15803d">R2 bottom</text>
+            <line x1="50" y1="160" x2="90" y2="160" stroke="#1f2937" stroke-width="3"/><text x="96" y="164" font-size="12" fill="#6b7280">0 V</text>
+          </svg>
+          <div>
+            <p class="bigeq" style="font-size:1.2rem">Vout = Vin × <b class="cr">R2</b> ÷ (<b class="cr">R1</b> + <b class="cr">R2</b>)</p>
+            <table class="mini">
+              <tr><td>10k / 10k</td><td>2.5 V</td><td>half</td></tr>
+              <tr><td>10k / 2k</td><td>0.83 V</td><td>near 0</td></tr>
+              <tr><td>10k / 100k</td><td>4.55 V</td><td>near Vin</td></tr>
+            </table>
+            <p class="tiny">Only the <b>ratio</b> matters. Bigger R2 → higher Vout.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Load -->
+      <section class="card warn">
+        <h3>Not a power supply</h3>
+        <p>A load on Vout sits <b>in parallel with R2</b> → Vout drops.</p>
+        <p class="tiny">10k / 10k: 2.5 V. Add a 10k load: 10k / 5k → <b>1.67 V</b>.</p>
+        <p>Divider = <b>signal</b> to look at. To power parts: a <b>regulator</b>.</p>
+      </section>
+
+      <!-- Car -->
+      <section class="card car">
+        <h3>On our car: VBUS_SENSE</h3>
+        <div class="carrow">
+          <div class="pill">+48V</div>
+          <div class="arrow">→</div>
+          <div class="pill">R30 + R31 = <b>200k</b> (top)</div>
+          <div class="arrow">→</div>
+          <div class="pill strong">VBUS_SENSE = 48 ÷ 21 ≈ <b>2.29 V</b></div>
+          <div class="arrow">→</div>
+          <div class="pill">R32 = <b>10k</b> (bottom) → GND</div>
+        </div>
+        <p class="tiny">STM32 reads <b>0–3.3 V</b> only. 54 V → 2.57 V ✓ · max 3.3 × 21 ≈ 69 V. 100k values: only 0.23 mA wasted.</p>
+      </section>
+    </div>
+
+    <p class="small print-hint">Tip: print this page on one sheet and keep it with you.</p>
+
+    <nav class="lesson-nav">
+      <a href="lesson03-quiz.html">← Quiz</a>
+      <a class="next" href="lesson04.html">Next: Lesson 4, how to read a schematic →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

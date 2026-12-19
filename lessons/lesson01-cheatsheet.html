@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1 · Cheat sheet: Voltage, current and resistance · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="meta">Phase 1 · Lesson 1 of 26</p>
+    <h1>Lesson 1: Voltage, current and resistance</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson01.html"><span class="step">1</span> Overview</a>
+      <a href="lesson01-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson01-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson01-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson01-cheatsheet.html" class="current" aria-current="page"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <div class="cheat">
+      <div class="cheat-title">
+        <strong>Cheat sheet · Lesson 1</strong>
+        <span>Voltage, current, resistance · breadboard · multimeter</span>
+      </div>
+
+      <!-- V I R -->
+      <section class="card span2">
+        <h3>The big three</h3>
+        <div class="vir">
+          <div class="q q-v"><b>V</b><span class="unit">volt · V</span><span class="what">the <em>push</em></span><span class="ex">AA 1.5 V · USB 5 V · 9 V · car 48 V</span></div>
+          <div class="q q-i"><b>I</b><span class="unit">ampere · A</span><span class="what">the <em>flow</em></span><span class="ex">LED 7 mA · phone 2 A · car motor ≈ 4 A</span></div>
+          <div class="q q-r"><b>R</b><span class="unit">ohm · Ω</span><span class="what">the <em>brake</em></span><span class="ex">wire ≈ 0 Ω · resistor 1 kΩ · plastic ∞</span></div>
+        </div>
+        <p class="rule">More V → more I &nbsp;·&nbsp; More R → less I</p>
+        <p class="tiny">Water: battery = pump · V = pressure · I = litres/s · R = narrow pipe · switch = tap</p>
+      </section>
+      <!-- Loop rules -->
+      <section class="card">
+        <h3>A circuit is a closed loop</h3>
+        <svg viewBox="0 0 220 120" class="fig" role="img" aria-label="Loop: battery, resistor, LED; same current everywhere; voltages add up">
+          <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs>
+          <path d="M30 70V20H190V100H30V80" fill="none" stroke="#c2410c" stroke-width="2"/>
+          <path d="M70 20H90" stroke="#c2410c" stroke-width="2" marker-end="url(#a1)"/>
+          <path d="M190 45V60" stroke="#c2410c" stroke-width="2" marker-end="url(#a1)"/>
+          <rect x="15" y="60" width="30" height="22" rx="3" fill="#fff" stroke="#1f2937"/><text x="30" y="75" font-size="9" text-anchor="middle">9 V</text>
+          <text x="10" y="58" font-size="10" font-weight="700">+</text><text x="10" y="94" font-size="10" font-weight="700">−</text>
+          <rect x="105" y="12" width="40" height="16" rx="3" fill="#fff" stroke="#1f2937"/><text x="125" y="24" font-size="9" text-anchor="middle">R</text>
+          <rect x="178" y="65" width="24" height="20" rx="3" fill="#fff" stroke="#1f2937"/><text x="190" y="79" font-size="9" text-anchor="middle">LED</text>
+          <text x="110" y="55" font-size="9.5" text-anchor="middle" fill="#1f2937">same I everywhere</text>
+          <text x="110" y="70" font-size="9.5" text-anchor="middle" fill="#1f2937">V<tspan font-size="7" dy="2">R</tspan><tspan dy="-2"> + V</tspan><tspan font-size="7" dy="2">LED</tspan><tspan dy="-2"> = V</tspan><tspan font-size="7" dy="2">battery</tspan></text>
+        </svg>
+        <ul class="tight">
+          <li>Break the loop anywhere → current stops <b>everywhere</b>.</li>
+          <li>Current is drawn <b>+ → −</b> outside the battery.</li>
+          <li><b class="bad">Short circuit</b> = + to − with no R → huge current, heat.</li>
+        </ul>
+      </section>
+      <!-- Prefixes -->
+      <section class="card">
+        <h3>Prefixes</h3>
+        <table class="mini">
+          <tr><td class="big">M</td><td>mega</td><td>× 1 000 000</td></tr>
+          <tr><td class="big">k</td><td>kilo</td><td>× 1 000</td></tr>
+          <tr><td class="big">m</td><td>milli</td><td>× 0.001</td></tr>
+          <tr><td class="big">µ</td><td>micro</td><td>× 0.000 001</td></tr>
+        </table>
+        <p class="tiny">0.007 A = <b>7 mA</b> · 4.7 kΩ = <b>4 700 Ω</b></p>
+        <p class="tiny">On schematics the letter is the decimal point:<br><b class="mono">4k7</b> = 4.7 kΩ · <b class="mono">100R</b> = 100 Ω · <b class="mono">10k</b> = 10 kΩ</p>
+      </section>
+      <!-- Breadboard -->
+      <section class="card">
+        <h3>Breadboard</h3>
+        <svg viewBox="0 0 220 120" class="fig" role="img" aria-label="Breadboard: rails along the edges, vertical rows of 5 holes, groove in the middle">
+          <rect x="2" y="2" width="216" height="116" rx="6" fill="#f3f4f6" stroke="#9ca3af"/>
+          <line x1="14" y1="12" x2="206" y2="12" stroke="#dc2626" stroke-width="3"/><text x="208" y="15" font-size="8" fill="#dc2626">+</text>
+          <line x1="14" y1="22" x2="206" y2="22" stroke="#2563eb" stroke-width="3"/><text x="208" y="25" font-size="8" fill="#2563eb">−</text>
+          <rect x="10" y="57" width="200" height="6" fill="#d1d5db"/>
+          <g stroke="#1f2937" stroke-width="3" stroke-linecap="round">
+            <line x1="25" y1="32" x2="25" y2="52"/><line x1="40" y1="32" x2="40" y2="52"/><line x1="55" y1="32" x2="55" y2="52"/><line x1="70" y1="32" x2="70" y2="52"/><line x1="85" y1="32" x2="85" y2="52"/><line x1="100" y1="32" x2="100" y2="52"/><line x1="115" y1="32" x2="115" y2="52"/><line x1="130" y1="32" x2="130" y2="52"/><line x1="145" y1="32" x2="145" y2="52"/><line x1="160" y1="32" x2="160" y2="52"/><line x1="175" y1="32" x2="175" y2="52"/><line x1="190" y1="32" x2="190" y2="52"/>
+            <line x1="25" y1="68" x2="25" y2="88"/><line x1="40" y1="68" x2="40" y2="88"/><line x1="55" y1="68" x2="55" y2="88"/><line x1="70" y1="68" x2="70" y2="88"/><line x1="85" y1="68" x2="85" y2="88"/><line x1="100" y1="68" x2="100" y2="88"/><line x1="115" y1="68" x2="115" y2="88"/><line x1="130" y1="68" x2="130" y2="88"/><line x1="145" y1="68" x2="145" y2="88"/><line x1="160" y1="68" x2="160" y2="88"/><line x1="175" y1="68" x2="175" y2="88"/><line x1="190" y1="68" x2="190" y2="88"/>
+          </g>
+          <line x1="14" y1="98" x2="206" y2="98" stroke="#2563eb" stroke-width="3"/>
+          <line x1="14" y1="108" x2="206" y2="108" stroke="#dc2626" stroke-width="3"/>
+          <rect x="62" y="64" width="16" height="28" rx="3" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+        </svg>
+        <ul class="tight">
+          <li><b>Row of 5</b> (a–e or f–j) = connected.</li>
+          <li><b>Groove</b> = not connected across.</li>
+          <li><b>Rails</b> (red +, blue −) run along the board. Some are split in the middle!</li>
+        </ul>
+      </section>
+      <!-- LED -->
+      <section class="card">
+        <h3>LED</h3>
+        <svg viewBox="0 0 220 90" class="fig" role="img" aria-label="LED: long leg is plus (anode), short leg is minus (cathode), flat edge on the minus side">
+          <path d="M80 50V22a20 20 0 0 1 40 0V50z" fill="#fecaca" stroke="#dc2626"/>
+          <rect x="74" y="48" width="52" height="6" fill="#fca5a5" stroke="#dc2626"/>
+          <line x1="121" y1="44" x2="121" y2="56" stroke="#1f2937" stroke-width="2"/>
+          <line x1="90" y1="54" x2="90" y2="88" stroke="#6b7280" stroke-width="2.5"/>
+          <line x1="110" y1="54" x2="110" y2="76" stroke="#6b7280" stroke-width="2.5"/>
+          <text x="84" y="80" font-size="10" text-anchor="end" fill="#1f2937"><tspan font-weight="700">+</tspan> long (anode)</text>
+          <text x="116" y="74" font-size="10" fill="#1f2937"><tspan font-weight="700">−</tspan> short (cathode)</text>
+          <text x="128" y="50" font-size="9" fill="#6b7280">flat edge = −</text>
+        </svg>
+        <ul class="tight">
+          <li>Lights in <b>one direction</b> only. Backwards = dark, not broken.</li>
+          <li><b class="bad">Always a resistor in series.</b></li>
+          <li>Takes ≈ <b>2 V</b>; the resistor takes the rest.</li>
+        </ul>
+      </section>
+      <!-- Resistor colour code -->
+      <section class="card span2">
+        <h3>Resistor colour code</h3>
+        <div class="colours">
+          <span style="background:#000;color:#fff">0 black</span>
+          <span style="background:#7c3f12;color:#fff">1 brown</span>
+          <span style="background:#dc2626;color:#fff">2 red</span>
+          <span style="background:#f97316;color:#fff">3 orange</span>
+          <span style="background:#facc15">4 yellow</span>
+          <span style="background:#16a34a;color:#fff">5 green</span>
+          <span style="background:#2563eb;color:#fff">6 blue</span>
+          <span style="background:#7c3aed;color:#fff">7 violet</span>
+          <span style="background:#6b7280;color:#fff">8 grey</span>
+          <span style="background:#fff">9 white</span>
+        </div>
+        <p class="rule">digit · digit · number of zeros · <span style="background:#d4a017;padding:0 .3em;border-radius:3px">gold = ±5 %</span> (on the right)</p>
+        <div class="kit-res">
+          <div><span class="bands"><i style="background:#7c3f12"></i><i style="background:#000"></i><i style="background:#dc2626"></i><i style="background:#d4a017"></i></span>1 kΩ</div>
+          <div><span class="bands"><i style="background:#dc2626"></i><i style="background:#000"></i><i style="background:#dc2626"></i><i style="background:#d4a017"></i></span>2 kΩ</div>
+          <div><span class="bands"><i style="background:#7c3f12"></i><i style="background:#000"></i><i style="background:#f97316"></i><i style="background:#d4a017"></i></span>10 kΩ</div>
+          <div><span class="bands"><i style="background:#7c3f12"></i><i style="background:#000"></i><i style="background:#facc15"></i><i style="background:#d4a017"></i></span>100 kΩ</div>
+        </div>
+      </section>
+      <!-- Safety -->
+      <section class="card warn">
+        <h3>Safety: never forget</h3>
+        <ol class="tight">
+          <li>Never join + and − directly.</li>
+          <li>Unclip the battery before changing wires.</li>
+          <li><b>After a current measurement: red probe back to VΩ!</b></li>
+          <li>Hot, smell, smoke → disconnect, tell the supervisor.</li>
+          <li>48 V car battery: not before lesson 9, only with the supervisor.</li>
+        </ol>
+      </section>
+      <!-- Multimeter -->
+      <section class="card span2">
+        <h3>Multimeter</h3>
+        <div class="two">
+          <div>
+            <svg viewBox="0 0 200 90" class="fig" role="img" aria-label="Measuring voltage: meter across the part">
+              <path d="M10 30H190" stroke="#1f2937" stroke-width="2"/>
+              <rect x="80" y="22" width="40" height="16" rx="3" fill="#fff" stroke="#1f2937"/><text x="100" y="34" font-size="9" text-anchor="middle">part</text>
+              <path d="M70 30V65H85M130 30V65H115" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <circle cx="100" cy="65" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="100" y="69" font-size="12" font-weight="700" text-anchor="middle" fill="#2563eb">V</text>
+            </svg>
+            <p class="label">Voltage: <b>ACROSS</b> the part (parallel)<br><span class="tiny">red in <b>VΩ</b> · dial on V⎓ · no need to open anything</span></p>
+          </div>
+          <div>
+            <svg viewBox="0 0 200 90" class="fig" role="img" aria-label="Measuring current: meter inside the loop">
+              <path d="M10 30H70M130 30H190" stroke="#1f2937" stroke-width="2"/>
+              <path d="M70 30V55H85M130 30V55H115" fill="none" stroke="#c2410c" stroke-width="2"/>
+              <circle cx="100" cy="55" r="15" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><text x="100" y="59" font-size="11" font-weight="700" text-anchor="middle" fill="#c2410c">mA</text>
+              <text x="100" y="25" font-size="9" text-anchor="middle" fill="#6b7280">loop opened</text>
+            </svg>
+            <p class="label">Current: <b>IN</b> the loop (series)<br><span class="tiny">red in <b>mA</b> · dial on A⎓ · open the loop first</span></p>
+          </div>
+        </div>
+        <p class="tiny">Black probe always in <b>COM</b>. Reading = red minus black (swap probes → negative). Range: first one above what you expect (20 V for 9 V).</p>
+      </section>
+      <!-- Our car -->
+      <section class="card car">
+        <h3>On our car</h3>
+        <div class="carrow">
+          <div class="pill">Battery 48 V</div><div class="arrow">→</div>
+          <div class="pill strong">J1 terminal block<br><span class="tiny">screw connector, "+48V IN"</span></div><div class="arrow">→</div>
+          <div class="pill"><b>+48V</b> net = our + rail<br><b>GND</b> net = our − rail (0 V)</div>
+        </div>
+        <p class="tiny">Same label name on a schematic = connected, even with no line drawn. Every circuit on the board is a loop from +48V (or a smaller voltage) back to GND.</p>
+      </section>
+    </div>
+
+    <p class="small print-hint">Tip: print this page on one sheet and keep it with you.</p>
+
+    <nav class="lesson-nav">
+      <a href="lesson01-quiz.html">← Quiz</a>
+      <a class="next" href="lesson02.html">Next: Lesson 2, Ohm's law and power →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

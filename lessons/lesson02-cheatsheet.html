@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2 · Cheat sheet: Ohm's law and power · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="meta">Phase 1 · Lesson 2 of 26</p>
+    <h1>Lesson 2: Ohm's law and power</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson02.html"><span class="step">1</span> Overview</a>
+      <a href="lesson02-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson02-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson02-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson02-cheatsheet.html" class="current" aria-current="page"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <div class="cheat">
+      <div class="cheat-title">
+        <strong>Cheat sheet · Lesson 2</strong>
+        <span>Ohm's law · power · LED resistor · resistor codes</span>
+      </div>
+
+      <!-- Ohm's law -->
+      <section class="card span2">
+        <h3>Ohm's law</h3>
+        <div class="two">
+          <div>
+            <svg viewBox="0 0 200 150" class="fig" role="img" aria-label="Ohm's law triangle: V on top, I and R at the bottom">
+              <path d="M100 8 L190 140 L10 140 Z" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+              <line x1="55" y1="74" x2="145" y2="74" stroke="#c2410c" stroke-width="2.5"/>
+              <line x1="100" y1="74" x2="100" y2="140" stroke="#c2410c" stroke-width="2.5"/>
+              <text x="100" y="62" font-size="34" font-weight="700" text-anchor="middle" fill="#2563eb">V</text>
+              <text x="70" y="124" font-size="32" font-weight="700" text-anchor="middle" fill="#c2410c">I</text>
+              <text x="130" y="124" font-size="32" font-weight="700" text-anchor="middle" fill="#15803d">R</text>
+            </svg>
+          </div>
+          <div class="eqs">
+            <p><b class="cv">V</b> = <b class="ci">I</b> × <b class="cr">R</b></p>
+            <p><b class="ci">I</b> = <b class="cv">V</b> ÷ <b class="cr">R</b></p>
+            <p><b class="cr">R</b> = <b class="cv">V</b> ÷ <b class="ci">I</b></p>
+            <p class="tiny">Cover the letter you want.</p>
+          </div>
+        </div>
+        <p class="rule">Shortcut: volts = mA × kΩ &nbsp;·&nbsp; 5 V ÷ 2 kΩ = 2.5 mA</p>
+        <p class="tiny">Use the voltage <b>across</b> the part and the current <b>through</b> it. One loop = one current.</p>
+      </section>
+
+      <!-- Power -->
+      <section class="card">
+        <h3>Power</h3>
+        <p class="bigeq"><b class="cp">P</b> = <b class="cv">V</b> × <b class="ci">I</b></p>
+        <p class="tiny" style="text-align:center">watt (W) · volts × mA = <b>mW</b></p>
+        <table class="mini">
+          <tr><td>LED</td><td>≈ 20 mW</td></tr>
+          <tr><td>Phone charger</td><td>≈ 10 W</td></tr>
+          <tr><td>Our motor</td><td>48 V × 4 A ≈ <b>200 W</b></td></tr>
+          <tr><td>Kettle</td><td>≈ 2000 W</td></tr>
+        </table>
+        <p class="tiny">Also: P = I × I × R = V × V ÷ R</p>
+      </section>
+
+      <!-- Heat -->
+      <section class="card warn">
+        <h3>Resistors get hot</h3>
+        <p>A resistor turns <b>all</b> its power into heat.</p>
+        <p>Kit resistors: <b>¼ W = 250 mW</b>. Stay below <b>half</b>.</p>
+        <p class="tiny">Straight across 5 V:</p>
+        <table class="mini">
+          <tr><td>1 kΩ</td><td>25 mW</td><td>cold</td></tr>
+          <tr><td>220 Ω</td><td>114 mW</td><td>warm</td></tr>
+          <tr><td>100 Ω</td><td>250 mW</td><td class="bad">hot!</td></tr>
+          <tr><td>10 Ω</td><td>2.5 W</td><td class="bad">burns</td></tr>
+        </table>
+        <p class="tiny">10× less R → 10× more I → 10× more power.</p>
+      </section>
+
+      <!-- LED resistor recipe -->
+      <section class="card span2">
+        <h3>LED resistor in 3 steps</h3>
+        <div class="steps">
+          <div><span class="n">1</span><b>Voltage left</b><br>supply − LED<br><span class="ex">5 − 2 = 3 V</span></div>
+          <div class="arr">→</div>
+          <div><span class="n">2</span><b>Resistance</b><br>volts ÷ wanted mA<br><span class="ex">3 ÷ 10 = 0.3 kΩ</span></div>
+          <div class="arr">→</div>
+          <div><span class="n">3</span><b>Kit value just above</b><br>a bit less current = safe<br><span class="ex">330 Ω → 9 mA</span></div>
+        </div>
+        <p class="tiny">Power check: resistor 3 V × 9 mA = 27 mW · LED 2 V × 9 mA = 18 mW · together 45 mW = 5 V × 9 mA.</p>
+      </section>
+
+      <!-- Codes -->
+      <section class="card">
+        <h3>Writing values</h3>
+        <p><b>Schematic:</b> letter = decimal point</p>
+        <table class="mini codes">
+          <tr><td class="mono">4R7</td><td>4.7 Ω</td><td class="mono">100R</td><td>100 Ω</td></tr>
+          <tr><td class="mono">4k7</td><td>4.7 kΩ</td><td class="mono">1M</td><td>1 MΩ</td></tr>
+        </table>
+        <p><b>SMD code:</b> digit, digit, zeros</p>
+        <table class="mini codes">
+          <tr><td class="mono">101</td><td>100 Ω</td><td class="mono">331</td><td>330 Ω</td></tr>
+          <tr><td class="mono">472</td><td>4.7 kΩ</td><td class="mono">103</td><td>10 kΩ</td></tr>
+        </table>
+        <p class="tiny"><b class="bad">100</b> on SMD = 10 Ω, not 100 Ω!</p>
+      </section>
+
+      <!-- Power module -->
+      <section class="card">
+        <h3>Power module</h3>
+        <ul class="tight">
+          <li>In: 9 V battery (6.5–12 V) or USB.</li>
+          <li>Out: steady <b>5 V</b> or <b>3.3 V</b>, one jumper per side.</li>
+          <li><b>+ pin → red rail, − pin → blue rail.</b></li>
+          <li>Switch <b>off</b> before rewiring.</li>
+          <li>Inside: a <b>voltage regulator</b>, like PS1 and PS2 on our car.</li>
+        </ul>
+      </section>
+
+      <!-- Predict then measure -->
+      <section class="card">
+        <h3>Predict, then measure</h3>
+        <ol class="tight">
+          <li>Calculate with the formula.</li>
+          <li>Build, measure.</li>
+          <li>Within ≈ 5 %? Your circuit and your maths agree.</li>
+        </ol>
+        <p class="tiny">Real R = measured V ÷ measured I. Differences come from tolerance (±5 %) and a supply that is not exactly 5.00 V.</p>
+      </section>
+
+      <!-- Safety -->
+      <section class="card warn">
+        <h3>Safety today</h3>
+        <ol class="tight">
+          <li>Module + to red rail, − to blue.</li>
+          <li>Module <b>off</b> before rewiring.</li>
+          <li>Never less than <b>220 Ω</b> straight across 5 V.</li>
+          <li>Touch a resistor only briefly, back of finger.</li>
+          <li>Red probe back to <b>VΩ</b>.</li>
+        </ol>
+      </section>
+
+      <!-- Our car -->
+      <section class="card car span2">
+        <h3>On our car</h3>
+        <div class="carrow row">
+          <div class="pill strong">Motor<br>48 V × 4 A ≈ 200 W</div>
+          <div class="pill">F1 = 2 A at 48 V<br>max <b>96 W</b>, electronics only</div>
+          <div class="pill">R33 = 100k on 48 V<br>0.46 mA, 21 mW</div>
+        </div>
+      </section>
+    </div>
+
+    <p class="small print-hint">Tip: print this page on one sheet and keep it with you.</p>
+
+    <nav class="lesson-nav">
+      <a href="lesson02-quiz.html">← Quiz</a>
+      <a class="next" href="lesson03.html">Next: Lesson 3, series, parallel and the voltage divider →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

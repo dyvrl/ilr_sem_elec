@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2 · Quiz: Ohm's law and power · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 2 of 26</p>
+    <h1>Lesson 2: Ohm's law and power</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson02.html"><span class="step">1</span> Overview</a>
+      <a href="lesson02-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson02-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson02-quiz.html" class="current" aria-current="page"><span class="step">4</span> Quiz</a>
+      <a href="lesson02-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="quiz">Exit quiz</h2>
+    <p>Answer alone, without looking back at the lesson pages. Then check your answers in the next section and count your score. You are ready for lesson 3 when you score 8 or more out of 10 <strong>and</strong> can explain, without notes, how to choose the resistor for an LED. Less than 8: re-read the theory for the questions you missed and ask the teacher about anything still unclear.</p>
+    <ol>
+      <li>Write Ohm's law three ways: to find V, to find I and to find R.</li>
+      <li>12 V across a 4 kΩ resistor. What current flows?</li>
+      <li>A 220 Ω resistor carries 20 mA. What is the voltage across it?</li>
+      <li>What is the unit of power, and its symbol?</li>
+      <li>A part has 3 V across it and 50 mA through it. What power does it use?</li>
+      <li>Why does a resistor get hot, and what is its power rating?</li>
+      <li>You want 10 mA through a red LED (2 V) from a 5 V supply. Which resistance do you calculate, and which kit resistor do you use?</li>
+      <li>What value is an SMD resistor marked 103? And one marked 4k7 on a schematic?</li>
+      <li>Our motor runs at 48 V and takes 4 A. What power does it use?</li>
+      <li>Fuse F1 on our board is 2 A at 48 V. What is the most power that can flow through it?</li>
+    </ol>
+
+    <h2 id="quiz-answers">Quiz answers</h2>
+    <details class="check"><summary>Open only after you have finished the quiz</summary>
+      <div class="answer">
+        <ol>
+          <li>V = I × R, I = V ÷ R, R = V ÷ I.</li>
+          <li>I = 12 V ÷ 4 kΩ = 3 mA.</li>
+          <li>V = 20 mA × 0.22 kΩ = 4.4 V.</li>
+          <li>The watt, symbol W.</li>
+          <li>P = 3 V × 50 mA = 150 mW = 0.15 W.</li>
+          <li>It turns all its power (P = V × I) into heat. The power rating is the most power it can take without overheating: ¼ W (250 mW) for the resistors in your kit. Stay below about half of it.</li>
+          <li>5 − 2 = 3 V, and 3 V ÷ 10 mA = 300 Ω. Use the next kit value above: 330 Ω, which gives about 9 mA.</li>
+          <li>103 = 10 + three zeros = 10 kΩ. 4k7 = 4.7 kΩ = 4 700 Ω.</li>
+          <li>P = 48 V × 4 A ≈ 200 W.</li>
+          <li>P = 48 V × 2 A = 96 W. F1 only feeds the electronics' 12 V supply, not the motor.</li>
+        </ol>
+      </div></details>
+
+    <h2 id="words">Words to remember</h2>
+    <table>
+      <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Ohm's law</td><td>V = I × R: links the voltage across a part, the current through it and its resistance</td></tr>
+        <tr><td>Power (P, watt W)</td><td>How much energy a part uses every second: P = V × I</td></tr>
+        <tr><td>Milliwatt (mW)</td><td>One thousandth of a watt: volts × mA = mW</td></tr>
+        <tr><td>Power rating</td><td>The most power a part can take without overheating (¼ W for kit resistors)</td></tr>
+        <tr><td>Standard value</td><td>One of the values resistors are sold in (100, 220, 330, 1k...): take the one just above your result</td></tr>
+        <tr><td>SMD resistor</td><td>A tiny surface-mount resistor, marked with a number code: 472 = 4.7 kΩ</td></tr>
+        <tr><td>Tolerance</td><td>How far the real value may be from the marked one (±5 %, ±1 %)</td></tr>
+        <tr><td>Power module</td><td>Breadboard board that turns 6.5 to 12 V into a steady 5 V or 3.3 V</td></tr>
+        <tr><td>Voltage regulator</td><td>A chip that keeps its output voltage constant (PS1, PS2 on our car)</td></tr>
+        <tr><td>Fuse</td><td>A part that melts and opens the loop when the current is too high (F1, 2 A)</td></tr>
+      </tbody>
+    </table>
+
+    <nav class="lesson-nav">
+      <a href="lesson02-activities.html">← Activities</a>
+      <a class="next" href="lesson02-cheatsheet.html">Next: Cheat sheet →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1 · Activities: Voltage, current and resistance · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 1 of 26</p>
+    <h1>Lesson 1: Voltage, current and resistance</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson01.html"><span class="step">1</span> Overview</a>
+      <a href="lesson01-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson01-activities.html" class="current" aria-current="page"><span class="step">3</span> Activities</a>
+      <a href="lesson01-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson01-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="warmup">Warm-up: get to know your parts</h2>
+    <ol>
+      <li>Find the four resistors in your kit (1 kΩ, 2 kΩ, 10 kΩ, 100 kΩ) by their colours alone, using the colour chart on the <a href="lesson01-theory.html#tools">Theory page</a>.</li>
+      <li>Check each one with the multimeter in Ω mode before you use it.</li>
+    </ol>
+    <div class="box goal">
+      <p><strong>Measure your battery:</strong> set the dial to DC voltage, touch the red probe to the battery's + terminal and the black probe to −. Read the value. Then swap the probes. What changes?</p>
+      <p>If your battery reads less than 8.5 V, swap it for a fresh one before you start the activities.</p>
+    </div>
+    <details class="check"><summary>Answer</summary>
+      <div class="answer"><p>A new 9 V battery reads 9 to 9.6 V. With the probes swapped, the reading becomes negative (for example −9.3 V). The meter always shows red minus black.</p></div></details>
+
+
+    <h2 id="circuit">Today's circuit at a glance</h2>
+    <figure>
+      <img src="../figures/lesson01/circuit-loop.svg" alt="One closed loop: battery +, resistor 1 kΩ from the + rail to row 10, red LED from row 10 to row 11, jumper wire from row 11 back to the − rail">
+      <figcaption>Today's circuit: the loop you will build in Activity 1.</figcaption>
+    </figure>
+    <p>The coloured arrows show the direction of the current. Keep this picture next to you while you build: every part sits in the loop, one after the other.</p>
+
+
+    <h2 id="activities">Activities</h2>
+    <p>Do the four activities in order. Each one builds on the one before. Always give a measurement with its unit: "7.2" is not an answer, "7.2 mA" is.</p>
+
+    <section class="activity">
+      <h3>Activity 1: Build the LED circuit</h3>
+      <div class="box goal"><p><strong>Goal:</strong> make an LED light up with a closed loop: battery +, resistor, LED, battery −.</p></div>
+      <ol>
+        <li>Keep the battery <strong>unclipped</strong> for now.</li>
+        <li>Push the clip's <strong>red</strong> wire into the <strong>+ rail</strong> (red line) and the <strong>black</strong> wire into the <strong>− rail</strong> (blue line) on the same side of the board.</li>
+        <li>Find the <strong>1 kΩ</strong> resistor (brown, black, red, gold). Push one leg into the + rail and the other into <strong>row 10</strong>, hole a.</li>
+        <li>Take the LED. Push its <strong>long leg</strong> into <strong>row 10</strong>, hole c (same row as the resistor). Push its <strong>short leg</strong> into <strong>row 11</strong>, hole c.</li>
+        <li>Take a jumper wire. Push one end into <strong>row 11</strong>, hole e, and the other end into the <strong>− rail</strong>.</li>
+        <li>Follow the loop with your finger: + rail, resistor, row 10, LED, row 11, jumper, − rail. Is it closed?</li>
+        <li>Clip the battery on. The LED should light up.</li>
+      </ol>
+      <details class="stuck"><summary>Stuck? The LED does not light</summary>
+        <div class="answer">
+          <ul>
+            <li>Is the LED the right way round? Long leg towards the resistor. Try turning it round.</li>
+            <li>Are the resistor and the LED's long leg really in the <strong>same row of 5</strong>? Count again.</li>
+            <li>Are both legs of the LED in the <strong>same</strong> row? Then the LED is bypassed (shorted) and stays dark. Its two legs must be in two different rows (10 and 11).</li>
+            <li>Is the jumper in the same row as the LED's short leg?</li>
+            <li>Is the rail split in the middle of the board? Move everything to the same half.</li>
+            <li>Is the battery flat? Measure it: below 7 V, ask for a new one.</li>
+            <li>Still dark after all these checks? The LED may be damaged (bent or burnt legs). Take a spare LED and try again.</li>
+          </ul>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 2: Measure voltages</h3>
+      <div class="box goal"><p><strong>Goal:</strong> see how the battery's voltage is shared between the resistor and the LED.</p></div>
+      <p>Meter on <strong>DC voltage</strong> (20 V range), red probe in <strong>VΩ</strong>, black in <strong>COM</strong>. Keep the circuit running.</p>
+      <ol>
+        <li><strong>Battery:</strong> red probe on the + rail, black probe on the − rail. Write it as V_battery.</li>
+        <li><strong>Resistor:</strong> red probe on the resistor's leg in the + rail, black probe on its other leg (row 10). Write it as V_resistor.</li>
+        <li><strong>LED:</strong> red probe on row 10, black probe on row 11. Write it as V_LED.</li>
+        <li>Calculate V_resistor + V_LED. Compare it to V_battery.</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer"><p>Typical values: V_battery about 9.3 V, V_LED about 1.9 V, V_resistor about 7.4 V. The two add up to the battery voltage (within about 0.1 V). This is the rule from the theory: <strong>the voltages around a loop add up to the battery voltage.</strong> The LED takes roughly 2 V whatever happens, and the resistor takes the rest.</p><p><strong>Why always about 2 V?</strong> For now, think of the LED as a one-way valve that needs about 2 V of push before it opens. Lesson 7 explains diodes properly.</p></div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 3: Measure current</h3>
+      <div class="box goal"><p><strong>Goal:</strong> measure the current flowing in the loop, by putting the meter <strong>into</strong> the loop.</p></div>
+      <ol>
+        <li><strong>Unclip the battery.</strong></li>
+        <li>Set the dial to <strong>DC mA</strong> (200 mA range if your meter has ranges).</li>
+        <li>Move the <strong>red probe to the mA socket</strong>. Black stays in COM.</li>
+        <li><strong>Remove the jumper wire</strong> between row 11 and the − rail. The loop is now open.</li>
+        <li>Hold the <strong>red probe</strong> in row 11 (hole e) and the <strong>black probe</strong> on the − rail. The meter now closes the loop: the current flows through it.</li>
+        <li>Clip the battery on. The LED lights and the meter shows the current. Write it as I.</li>
+        <li><strong>Unclip the battery, move the red probe back to the VΩ socket</strong>, and put the jumper back.</li>
+      </ol>
+      <p><strong>Extra:</strong> put the meter between the + rail and the resistor instead (remove the resistor's leg from the + rail to make the gap). Is the current different?</p>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer"><p>About 7 mA (between 6 and 8 mA). The current is the <strong>same</strong> wherever you open the loop: before the resistor or after the LED. This is the other rule from the theory: <strong>the current is the same at every point of a single loop.</strong></p></div></details>
+      <details class="stuck"><summary>Stuck? The meter shows 0 or the LED goes out</summary>
+        <div class="answer">
+          <ul>
+            <li>Is the red probe in the mA socket, not VΩ?</li>
+            <li>Is the dial on current (A or mA), not voltage?</li>
+            <li>Did the meter's internal fuse blow? If the meter shows 0 even with good connections, ask the teacher to check it.</li>
+          </ul>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 4: Change the resistor</h3>
+      <div class="box goal"><p><strong>Goal:</strong> see how resistance controls current.</p></div>
+      <p>Use this table to keep track. For each resistor: unclip the battery, swap the resistor, reconnect, then measure the current (as in Activity 3) and rate the LED's brightness from 0 (off) to 5 (very bright).</p>
+      <table>
+        <thead><tr><th>Resistor</th><th>Current I (mA)</th><th>Brightness 0 to 5</th></tr></thead>
+        <tbody>
+          <tr><td>1 kΩ</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>2 kΩ</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>10 kΩ</td><td class="blank"></td><td class="blank"></td></tr>
+          <tr><td>100 kΩ</td><td class="blank"></td><td class="blank"></td></tr>
+        </tbody>
+      </table>
+      <div class="box warn"><p><strong>Do not</strong> use the kit's small resistors (10 Ω, 100 Ω, 220 Ω, 330 Ω) on 9 V, and never no resistor at all: the LED would take too much current and burn out.</p></div>
+      <p><strong>Think about it:</strong> when the resistance becomes 10 times bigger (1 kΩ to 10 kΩ), what happens to the current?</p>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer"><p>Roughly: 1 kΩ gives about 7 mA (bright), 2 kΩ about 3.5 mA, 10 kΩ about 0.7 mA (dim), 100 kΩ about 0.07 mA (barely glows, look closely in the shade of your hand). Each time the resistance becomes ten times bigger, the current becomes about ten times smaller. In the next lesson you will see the formula behind this: Ohm's law.</p></div></details>
+      <p><strong>Finished?</strong> Unclip the battery and put the multimeter's red probe back in VΩ.</p>
+    </section>
+
+
+    <h2 id="car">Link to our car: where the battery comes in</h2>
+    <p>Our car's motor controller is the same idea as your LED circuit, only bigger: a battery pushes current through a loop, and the parts share its voltage. Today you find where the loop starts.</p>
+    <p>The picture below is our real power schematic. Click it to open it full size. A schematic is a map of a circuit: it shows which parts are connected, not where they sit on the board. You will learn to read every symbol in lesson 4. For now, look only at the top-left box.</p>
+    <figure>
+      <a href="../figures/lesson01/power-schematic.png"><img src="../figures/lesson01/power-schematic.png" alt="Our motor controller's power schematic: 48 V input J1, 12 V and 5 V supplies, bus voltage sense, power LEDs, test points and status LEDs"></a>
+      <figcaption>Our motor controller's power schematic (power.png).</figcaption>
+    </figure>
+    <ol>
+      <li>Find the box labelled <strong>+48V IN</strong> at the top left. Inside it is <strong>J1</strong>, a <strong>terminal block</strong>: a connector with screws where the battery's two cables are clamped.</li>
+      <li>Find the two labels on its left: <strong>+48V</strong> and <strong>GND</strong>. Which one connects to the battery's + terminal? Which one to the − terminal?</li>
+      <li>Look at the rest of the picture. Find other places with a <strong>+48V</strong> label and with a <strong>GND</strong> label. On a schematic, two labels with the same name are connected, even without a line between them.</li>
+      <li>Compare with your breadboard: what plays the role of the + rail and the − rail on our controller?</li>
+    </ol>
+    <details class="check"><summary>Answers</summary>
+      <div class="answer">
+        <ol>
+          <li>J1 is where the 48 V battery connects to the controller.</li>
+          <li>+48V is the battery's + terminal. GND is the battery's − terminal, the 0 V reference for the whole board.</li>
+          <li>+48V appears again at the fuse F1 (the input of the 12 V supply), at the top of R30 (battery voltage measurement), at R33 (the 48 V power LED) and at test point TP1. GND appears many times: every circuit on the board returns its current there.</li>
+          <li>The <strong>+48V</strong> net is our + rail and the <strong>GND</strong> net is our − rail. Every circuit on the board is a loop that starts at +48V (or a smaller voltage made from it) and comes back to GND, exactly like your LED loop.</li>
+        </ol>
+      </div></details>
+
+    <nav class="lesson-nav">
+      <a href="lesson01-theory.html">← Theory</a>
+      <a class="next" href="lesson01-quiz.html">Next: Quiz →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

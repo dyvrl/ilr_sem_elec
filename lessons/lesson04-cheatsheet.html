@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 4 · Cheat sheet: How to read a schematic · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="meta">Phase 1 · Lesson 4 of 26</p>
+    <h1>Lesson 4: How to read a schematic</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson04.html"><span class="step">1</span> Overview</a>
+      <a href="lesson04-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson04-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson04-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson04-cheatsheet.html" class="current" aria-current="page"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <div class="cheat">
+      <div class="cheat-title">
+        <strong>Cheat sheet · Lesson 4</strong>
+        <span>Symbols · designators · labels · datasheets · KiCad</span>
+      </div>
+
+      <!-- Symbols -->
+      <section class="card" style="grid-column:1/-1">
+        <h3>Symbols and their letters</h3>
+        <img src="../figures/lesson04/symbols-wide.svg" alt="Common schematic symbols with their reference letters" class="fig" style="max-height:240px;width:auto;margin:0 auto;display:block">
+      </section>
+
+      <!-- Designators -->
+      <section class="card">
+        <h3>Reference designators</h3>
+        <p class="tiny">letter = kind · number = which one</p>
+        <table class="mini codes">
+          <tr><td class="mono">R</td><td>resistor</td><td class="mono">U</td><td>chip, module</td></tr>
+          <tr><td class="mono">C</td><td>capacitor</td><td class="mono">J</td><td>connector</td></tr>
+          <tr><td class="mono">L</td><td>inductor</td><td class="mono">F</td><td>fuse</td></tr>
+          <tr><td class="mono">D</td><td>diode, LED</td><td class="mono">PS</td><td>power supply</td></tr>
+          <tr><td class="mono">Q</td><td>transistor, MOSFET</td><td class="mono">TP</td><td>test point</td></tr>
+        </table>
+        <p class="tiny">Same name on schematic and board: find R12 on both.</p>
+      </section>
+
+      <!-- Connections -->
+      <section class="card">
+        <h3>What is connected?</h3>
+        <svg viewBox="0 0 220 70" class="fig" role="img" aria-label="Crossing wires with a dot are connected; without a dot they are not">
+          <line x1="10" y1="35" x2="90" y2="35" stroke="#1f2937" stroke-width="2.5"/><line x1="50" y1="5" x2="50" y2="65" stroke="#1f2937" stroke-width="2.5"/><circle cx="50" cy="35" r="5" fill="#15803d"/>
+          <line x1="130" y1="35" x2="210" y2="35" stroke="#1f2937" stroke-width="2.5"/><line x1="170" y1="5" x2="170" y2="65" stroke="#1f2937" stroke-width="2.5"/>
+        </svg>
+        <p class="label" style="display:flex;justify-content:space-around"><b style="color:#15803d">dot = connected</b><b class="bad">no dot = not</b></p>
+        <ul class="tight">
+          <li><b>Net</b>: everything joined = one voltage.</li>
+          <li><b>Net label</b> <code>THROTTLE</code>: same name, <b>same sheet</b>.</li>
+          <li><b>Global label</b> (flag) <code>VBUS_SENSE</code>: same name, <b>any sheet</b>.</li>
+          <li><b>Power symbol</b> <code>+5V</code> <code>+3V3</code> <code>GND</code>: same name, everywhere.</li>
+        </ul>
+      </section>
+
+      <!-- How to read -->
+      <section class="card">
+        <h3>How to read a schematic</h3>
+        <ol class="tight">
+          <li>Read the <b>block titles</b> first.</li>
+          <li>Inside a block: symbol → designator → value.</li>
+          <li>Follow <b>labels</b> to other blocks and sheets.</li>
+          <li>Read the engineers' <b>notes</b>.</li>
+          <li>Unknown part? Its <b>datasheet</b>.</li>
+        </ol>
+        <p class="tiny">Shows connections, <b>not</b> positions on the board.</p>
+      </section>
+
+      <!-- Datasheet -->
+      <section class="card">
+        <h3>Datasheet, page 1</h3>
+        <ul class="tight">
+          <li>Search: part number + "datasheet", maker's site.</li>
+          <li>Look for: <b>input V range</b>, <b>max current</b>, <b>pinout</b>, <b>absolute max ratings</b>.</li>
+        </ul>
+        <p class="tiny">PS2 = TSR 2-2450N: in 6.5–36 V, out 5 V / 2 A, 93 %. Pins 1 +Vin · 2 GND · 3 +Vout.</p>
+      </section>
+
+      <!-- KiCad -->
+      <section class="card span2">
+        <h3>KiCad keys</h3>
+        <table class="mini codes">
+          <tr><td class="mono">A</td><td>add part</td><td class="mono">W</td><td>wire</td></tr>
+          <tr><td class="mono">P</td><td>power</td><td class="mono">R</td><td>rotate</td></tr>
+          <tr><td class="mono">E</td><td>edit value</td><td class="mono">M</td><td>move</td></tr>
+          <tr><td class="mono">Esc</td><td>stop tool</td><td class="mono">Ctrl+F</td><td>find</td></tr>
+        </table>
+        <p class="tiny">Check: Inspect → ERC. "Power pin not driven" → add <b>PWR_FLAG</b>.</p>
+      </section>
+
+      <!-- Car -->
+      <section class="card car span2">
+        <h3>On our car</h3>
+        <p class="tiny">5 sheets: Power · Half-bridge · Current sense · MCU and IO · ESP32</p>
+        <div class="carrow row">
+          <div class="pill">J1 (48 V) → R30, R31, R32</div>
+          <div class="arrow">→</div>
+          <div class="pill strong">VBUS_SENSE (global label)</div>
+          <div class="arrow">→</div>
+          <div class="pill">U2 NUCLEO-F411RE, pin <b>PB0</b></div>
+        </div>
+      </section>
+    </div>
+
+    <p class="small print-hint">Tip: print this page on one sheet and keep it with you.</p>
+
+    <nav class="lesson-nav">
+      <a href="lesson04-quiz.html">← Quiz</a>
+      <span class="disabled">Lesson 5: Capacitors (coming soon) →</span>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 2 · Theory: Ohm's law and power · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 2 of 26</p>
+    <h1>Lesson 2: Ohm's law and power</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson02.html"><span class="step">1</span> Overview</a>
+      <a href="lesson02-theory.html" class="current" aria-current="page"><span class="step">2</span> Theory</a>
+      <a href="lesson02-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson02-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson02-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="theory">Ohm's law: one formula links V, I and R</h2>
+    <p>In lesson 1 you saw that more voltage gives more current, and more resistance gives less current. Ohm's law turns this into one exact formula. With it you can <strong>predict</strong> a current before you build anything.</p>
+
+    <h3>The formula</h3>
+    <p class="formula"><span class="v">V</span> = <span class="i">I</span> × <span class="r">R</span></p>
+    <p>Voltage (in volts) equals current (in amps) times resistance (in ohms). You can turn it round to find whichever of the three you are missing:</p>
+    <figure>
+      <img src="../figures/lesson02/ohms-law-triangle.svg" alt="Ohm's law triangle: V on top, I and R at the bottom. V = I × R, I = V ÷ R, R = V ÷ I">
+      <figcaption>The Ohm's law triangle. Cover the letter you want: what is left shows how to calculate it.</figcaption>
+    </figure>
+
+    <h3>Worked example: your lesson 1 circuit</h3>
+    <p>In lesson 1 the 9 V battery pushed current through a 1 kΩ resistor and an LED. The LED took about 2 V, so the resistor had 9 − 2 = 7 V across it.</p>
+    <p class="calc">I = V ÷ R = 7 V ÷ 1000 Ω = 0.007 A = <strong>7 mA</strong></p>
+    <p>That is exactly the current you measured in Activity 3. Ohm's law predicted it.</p>
+
+    <h3>A shortcut with units</h3>
+    <p>Electronics uses small currents and large resistances, so the plain units give awkward numbers. Use this pair instead, and the formula still works without any conversion:</p>
+    <div class="box goal">
+      <p><strong>volts = mA × kΩ</strong> &nbsp;&nbsp; so &nbsp;&nbsp; <strong>mA = volts ÷ kΩ</strong> &nbsp;&nbsp; and &nbsp;&nbsp; <strong>kΩ = volts ÷ mA</strong></p>
+      <p>Example: 5 V across 2 kΩ gives 5 ÷ 2 = <strong>2.5 mA</strong>.</p>
+    </div>
+
+    <h3>Ohm's law in a loop</h3>
+    <p>Ohm's law applies to each part on its own: use the voltage <strong>across that part</strong> and the current <strong>through that part</strong>. In a single loop the current is the same everywhere, so once you know it from one part, you know it for all of them.</p>
+
+    <h3>Power: how fast energy is used</h3>
+    <p>When current flows through a part, the part turns electrical energy into something else: light in an LED, movement in a motor, heat in a resistor. <strong>Power</strong> is how much energy it turns over every second.</p>
+    <ul>
+      <li>Symbol: <strong>P</strong></li>
+      <li>Unit: the <strong>watt</strong>, written <strong>W</strong> (1 W = 1000 mW)</li>
+      <li>An LED: about 0.02 W (20 mW). A phone charger: about 10 W. Our car's motor: 200 W. A kettle: 2000 W.</li>
+    </ul>
+    <p class="formula"><span class="p">P</span> = <span class="v">V</span> × <span class="i">I</span></p>
+    <figure>
+      <img src="../figures/lesson02/power-triangle.svg" alt="Power triangle: P on top, V and I at the bottom. P = V × I, V = P ÷ I, I = P ÷ V">
+      <figcaption>The power triangle works the same way as the Ohm's law triangle.</figcaption>
+    </figure>
+    <p>Use the voltage across the part and the current through it. With the units shortcut, <strong>volts × mA = mW</strong>.</p>
+    <p class="calc">Lesson 1 resistor: P = 7 V × 7 mA = <strong>49 mW</strong> &nbsp;·&nbsp; Lesson 1 LED: P = 2 V × 7 mA = <strong>14 mW</strong></p>
+    <p>If you know the resistance instead of the voltage, combine the two formulas: <strong>P = I × I × R</strong>, or <strong>P = V × V ÷ R</strong>. They give the same answer.</p>
+
+    <h3>Why resistors get hot</h3>
+    <p>A resistor turns <strong>all</strong> its power into heat. A small amount spreads into the air and you feel nothing. Too much and the resistor gets hot, changes colour, smells, and finally burns open.</p>
+    <p>Every resistor has a <strong>power rating</strong>: the most power it can take without overheating. The resistors in your kit are the common <strong>¼ W (250 mW)</strong> size. Engineers keep a safety margin and stay below about <strong>half</strong> the rating.</p>
+    <table>
+      <thead><tr><th>Resistor across 5 V</th><th>Current I = V ÷ R</th><th>Power P = V × I</th><th>For a ¼ W resistor</th></tr></thead>
+      <tbody>
+        <tr><td>10 kΩ</td><td>0.5 mA</td><td>2.5 mW</td><td>cold</td></tr>
+        <tr><td>1 kΩ</td><td>5 mA</td><td>25 mW</td><td>cold</td></tr>
+        <tr><td>220 Ω</td><td>23 mA</td><td>114 mW</td><td>warm, still fine</td></tr>
+        <tr><td>100 Ω</td><td>50 mA</td><td>250 mW</td><td>hot: at its limit</td></tr>
+        <tr><td>10 Ω</td><td>500 mA</td><td>2500 mW</td><td>burns</td></tr>
+      </tbody>
+    </table>
+    <p>Notice the pattern: every time the resistance gets 10 times smaller, the current gets 10 times bigger <strong>and so does the power</strong>. That is why a short circuit is so dangerous.</p>
+
+    <h3>Choosing the resistor for an LED</h3>
+    <p>This is the calculation you will do most often. It has three steps:</p>
+    <ol>
+      <li><strong>Voltage left for the resistor:</strong> supply voltage − LED voltage.</li>
+      <li><strong>Resistance:</strong> that voltage ÷ the current you want.</li>
+      <li><strong>Pick a real resistor:</strong> resistors only come in standard values, so take the nearest value <strong>above</strong> your result. A bit more resistance means a bit less current, which is always safe.</li>
+    </ol>
+    <p class="calc">5 V supply, red LED 2 V, wanted 10 mA: &nbsp; 5 − 2 = 3 V &nbsp;→&nbsp; 3 V ÷ 10 mA = 0.3 kΩ = 300 Ω &nbsp;→&nbsp; kit value above: <strong>330 Ω</strong></p>
+    <figure>
+      <img src="../figures/lesson02/led-5v-circuit.svg" alt="LED circuit on 5 V: the + rail, a 330 ohm resistor taking 3 V, a red LED taking 2 V, back to the − rail; about 9 mA flows">
+      <figcaption>The circuit you will build in Activity 2.</figcaption>
+    </figure>
+
+    <h3>Writing resistor values</h3>
+    <p>You already know the colour bands. On schematics and on tiny surface-mount parts, values are written in two other ways.</p>
+    <p><strong>On schematics</strong> (lesson 1): the prefix letter replaces the decimal point.</p>
+    <table>
+      <thead><tr><th>Written</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td><code>4R7</code></td><td>4.7 Ω</td></tr>
+        <tr><td><code>100R</code></td><td>100 Ω</td></tr>
+        <tr><td><code>4k7</code></td><td>4.7 kΩ = 4 700 Ω</td></tr>
+        <tr><td><code>1M</code></td><td>1 MΩ = 1 000 000 Ω</td></tr>
+      </tbody>
+    </table>
+    <p><strong>On surface-mount (SMD) resistors</strong>, the tiny flat parts on our motor controller board, there is no room for bands. They carry a number code that works like the colour bands: <strong>digit, digit, number of zeros</strong>.</p>
+    <table>
+      <thead><tr><th>Printed on the part</th><th>Read it as</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td><code>101</code></td><td>10 + one zero</td><td>100 Ω</td></tr>
+        <tr><td><code>331</code></td><td>33 + one zero</td><td>330 Ω</td></tr>
+        <tr><td><code>472</code></td><td>47 + two zeros</td><td>4 700 Ω = 4.7 kΩ</td></tr>
+        <tr><td><code>103</code></td><td>10 + three zeros</td><td>10 000 Ω = 10 kΩ</td></tr>
+        <tr><td><code>104</code></td><td>10 + four zeros</td><td>100 kΩ</td></tr>
+        <tr><td><code>1002</code></td><td>100 + two zeros (4-digit code, more precise)</td><td>10 kΩ</td></tr>
+      </tbody>
+    </table>
+    <p>Careful: <code>100</code> on an SMD resistor means 10 + zero zeros = <strong>10 Ω</strong>, not 100 Ω.</p>
+
+    <h3>Check yourself</h3>
+    <p>Think of your answer first, then open it to check.</p>
+    <details class="check"><summary>1. 9 V across a 3 kΩ resistor. What current flows?</summary>
+      <div class="answer"><p>I = V ÷ R = 9 V ÷ 3 kΩ = <strong>3 mA</strong>.</p></div></details>
+    <details class="check"><summary>2. 2 mA flows through a 4.7 kΩ resistor. What is the voltage across it?</summary>
+      <div class="answer"><p>V = I × R = 2 mA × 4.7 kΩ = <strong>9.4 V</strong>.</p></div></details>
+    <details class="check"><summary>3. You measure 5 V across a resistor and 0.5 mA through it. What is its resistance?</summary>
+      <div class="answer"><p>R = V ÷ I = 5 V ÷ 0.5 mA = <strong>10 kΩ</strong>.</p></div></details>
+    <details class="check"><summary>4. What power does a 3 V, 10 mA part use? Is that safe for a ¼ W resistor?</summary>
+      <div class="answer"><p>P = 3 V × 10 mA = <strong>30 mW</strong>. A ¼ W resistor can take 250 mW, so 30 mW is far below the limit: it stays cold.</p></div></details>
+    <details class="check"><summary>5. What value is an SMD resistor marked 222?</summary>
+      <div class="answer"><p>22 + two zeros = 2 200 Ω = <strong>2.2 kΩ</strong> (2k2 on a schematic).</p></div></details>
+    <details class="check"><summary>6. Which resistor do you need for a red LED (2 V) on a 9 V battery, at 10 mA?</summary>
+      <div class="answer"><p>9 − 2 = 7 V for the resistor. 7 V ÷ 10 mA = 0.7 kΩ = 700 Ω. Take the next kit value above: <strong>1 kΩ</strong>, which gives 7 mA. That is the resistor you used in lesson 1.</p></div></details>
+
+    <h2 id="tools">Your new tool: the breadboard power module</h2>
+    <p>A 9 V battery gives 9 V and slowly drops as it empties. Most electronics, including the microcontroller on our car, need an exact, steady voltage. The <strong>power module</strong> in your kit takes the battery's voltage and turns it into a steady <strong>5 V</strong> or <strong>3.3 V</strong>.</p>
+    <figure>
+      <img src="../figures/lesson02/power-module.svg" alt="Breadboard power module seen from above: power socket and USB on the left, on/off button, two jumpers to choose 5 V or 3.3 V for each side, and pins that plug into the + and − rails at each end of the breadboard">
+      <figcaption>The breadboard power module. Your module may look slightly different: always read the labels printed on it.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Input:</strong> the round power socket takes 6.5 to 12 V, for example the 9 V battery with a round-plug clip. Some modules also have a USB socket.</li>
+      <li><strong>Output pins:</strong> the module sits across one end of the breadboard. Its pins push straight into the + and − rails on both sides.</li>
+      <li><strong>Jumpers:</strong> two small yellow caps choose 5 V or 3.3 V, one for each side of the board. Today, set <strong>both to 5 V</strong>.</li>
+      <li><strong>On/off button</strong> and a small LED that lights when the module is on.</li>
+    </ul>
+    <p>Inside the module is a <strong>voltage regulator</strong>: a chip that keeps its output at 5 V whatever the input. Our car has two of them, PS1 (48 V to 12 V) and PS2 (12 V to 5 V). You will meet them again in lesson 6.</p>
+
+    <nav class="lesson-nav">
+      <a href="lesson02.html">← Overview</a>
+      <a class="next" href="lesson02-activities.html">Next: Activities →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

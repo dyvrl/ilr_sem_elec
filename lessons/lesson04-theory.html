@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 4 · Theory: How to read a schematic · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 4 of 26</p>
+    <h1>Lesson 4: How to read a schematic</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson04.html"><span class="step">1</span> Overview</a>
+      <a href="lesson04-theory.html" class="current" aria-current="page"><span class="step">2</span> Theory</a>
+      <a href="lesson04-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson04-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson04-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="theory">What a schematic is</h2>
+    <p>A schematic is the <strong>map</strong> of a circuit. It shows which parts there are and how they are connected, nothing more. It does <strong>not</strong> show where the parts sit on the board, how big they are, or how long the wires are. That is the job of a second drawing, the board layout (PCB), which you will meet later.</p>
+    <p>Engineers draw the schematic first, check it, and only then design the board. Every circuit you built in lessons 1 to 3 could be drawn as a schematic, and our whole motor controller is one: 5 sheets, about 140 parts.</p>
+
+    <h3>Symbols</h3>
+    <p>Each kind of part has its own symbol. You only need a dozen to read most of our board:</p>
+    <figure>
+      <img src="../figures/lesson04/symbols.svg" alt="Common schematic symbols with their reference letters: resistor R, capacitor C, polarised capacitor C, inductor L, diode D, LED D, fuse F, NPN transistor Q, MOSFET Q, chip U or IC, connector J, motor M, ground, power symbol, net label, global label">
+      <figcaption>The symbols you will meet on our schematic, with the letter used to name each kind of part.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Resistor:</strong> a rectangle (in Europe and in KiCad). American drawings use a zigzag line instead: same part.</li>
+      <li><strong>Capacitor:</strong> two parallel plates. A curved or filled plate with a + sign means it is <strong>polarised</strong> and must go the right way round. Lesson 5 is all about capacitors.</li>
+      <li><strong>Inductor:</strong> a coil. Lesson 6.</li>
+      <li><strong>Diode:</strong> a triangle pointing at a bar. Current flows in the direction of the arrow. An LED is a diode with two small arrows for the light. Lesson 7.</li>
+      <li><strong>Transistor and MOSFET:</strong> electronic switches with three legs. Lesson 10.</li>
+      <li><strong>Chip (IC, integrated circuit):</strong> usually a plain rectangle with named pins. The name of each pin is written inside the box.</li>
+    </ul>
+
+    <h3>Reference designators: every part has a name</h3>
+    <p>Each part on a schematic gets a unique name: a <strong>letter</strong> for the kind of part and a <strong>number</strong> to tell parts of the same kind apart. This name is the <strong>reference designator</strong>. It is printed next to the part on the board too, so you can find R12 on the schematic and on the real board.</p>
+    <table>
+      <thead><tr><th>Letter</th><th>Kind of part</th><th>On our board</th></tr></thead>
+      <tbody>
+        <tr><td><strong>R</strong></td><td>Resistor</td><td>R30, R31, R32: the battery voltage divider (lesson 3)</td></tr>
+        <tr><td><strong>C</strong></td><td>Capacitor</td><td>C4: 33 µF 100 V, smooths the 48 V input</td></tr>
+        <tr><td><strong>L</strong></td><td>Inductor</td><td>L4: filter coil before the 12 V supply</td></tr>
+        <tr><td><strong>D</strong></td><td>Diode or LED</td><td>D3: green LED showing that 48 V is present</td></tr>
+        <tr><td><strong>Q</strong></td><td>Transistor or MOSFET</td><td>Q1, Q2: the two MOSFETs that switch the motor</td></tr>
+        <tr><td><strong>U</strong> or <strong>IC</strong></td><td>Chip, or a whole module</td><td>U2: the NUCLEO-F411RE board with the STM32 microcontroller</td></tr>
+        <tr><td><strong>J</strong></td><td>Connector</td><td>J1: battery input · J9: motor encoder</td></tr>
+        <tr><td><strong>F</strong></td><td>Fuse</td><td>F1: 2 A (lesson 2)</td></tr>
+        <tr><td><strong>PS</strong></td><td>Power supply module</td><td>PS1: 48 V to 12 V · PS2: 12 V to 5 V</td></tr>
+        <tr><td><strong>TP</strong></td><td>Test point</td><td>TP1 to TP5: metal pads to touch with the multimeter probe</td></tr>
+        <tr><td><strong>M</strong></td><td>Motor</td><td>M1: our drive motor</td></tr>
+      </tbody>
+    </table>
+    <p>Next to the designator you find the part's <strong>value</strong>: 100k, 33uF 100V, 2A, or a part number such as NCS01W8-48S120.</p>
+
+    <h3>Wires and nets</h3>
+    <p>A <strong>wire</strong> is a line between two pins. Everything connected together by wires forms one <strong>net</strong>: a group of points that are all at the same voltage, exactly like one row of 5 on your breadboard.</p>
+    <ul>
+      <li>A <strong>dot</strong> where wires meet means they are connected.</li>
+      <li>Two wires that cross <strong>without</strong> a dot are <strong>not</strong> connected. They just pass over each other on the drawing.</li>
+    </ul>
+
+    <h3>Labels: connections without a wire</h3>
+    <p>On a big schematic, drawing every wire would make a mess of crossing lines. Instead, engineers give a net a <strong>name</strong>. <strong>Two places with the same name are connected</strong>, even if no line joins them. You already used this in lesson 1 with +48V and GND.</p>
+    <ul>
+      <li><strong>Net label:</strong> a plain name on a wire, for example <code>THROTTLE</code>. It connects points with the same name <strong>on the same sheet</strong>.</li>
+      <li><strong>Global label:</strong> a name inside a flag-shaped box, for example <code>VBUS_SENSE</code>. It connects points with the same name <strong>on every sheet</strong>. That is how a signal travels from one page of the schematic to another.</li>
+      <li><strong>Power symbol:</strong> a special symbol for a supply, such as <code>+5V</code>, <code>+3V3</code> (3.3 V) or <code>GND</code>. Every power symbol with the same name is connected, everywhere. Our board uses global labels named +48V, +12V, +5V and GND for the same job.</li>
+    </ul>
+
+    <h3>Blocks and sheets</h3>
+    <p>Parts that work together are grouped in a <strong>block</strong>: a rectangle with a title, such as "+48V to +12V" or "BUS VOLTAGE SENSE". Read a schematic block by block: first find what each block is for, then look inside.</p>
+    <figure>
+      <img src="../figures/lesson04/power-48v-to-12v-block.png" alt="The +48V to +12V block of our schematic: +48V label, fuse F1 2A, filter coil L4, capacitors C4, C5 and C6, and the power supply module PS1 with its +VIN, GND and +VOUT pins">
+      <figcaption>One block of our power schematic. Can you name every part? Find the answer in Activity 2.</figcaption>
+    </figure>
+    <p>When a design gets big, the blocks are spread over several <strong>sheets</strong> (pages). Our motor controller has a top sheet that links 5 sub-sheets: <strong>Power</strong>, <strong>Half-bridge</strong>, <strong>Current sense</strong>, <strong>MCU and IO</strong> and <strong>ESP32</strong>.</p>
+    <p>Engineers also write <strong>notes</strong> on the schematic: short texts that explain a choice, like "VBUS_SENSE = Vbus x 10k / 210k (1/21)". Always read them.</p>
+
+    <h3>Datasheets: the instruction manual of a part</h3>
+    <p>Every part has a <strong>datasheet</strong>, a PDF written by its manufacturer. It gives the limits (maximum voltage, current, temperature), what each pin does, and how to use the part. Engineers read datasheets every day.</p>
+    <p><strong>How to find one:</strong></p>
+    <ol>
+      <li>Read the part number on the schematic (the value), for example <code>TSR_2-2450N</code>.</li>
+      <li>In KiCad, double-click the part: the <strong>Datasheet</strong> field often holds a link. Or search the web for the part number followed by "datasheet".</li>
+      <li>Prefer the manufacturer's own website.</li>
+    </ol>
+    <p><strong>How to read the first page:</strong> do not read it all. The first page gives you the summary: what the part is, its key numbers (often in a "Features" list), the package, and a small drawing. Look for: <strong>input voltage range</strong>, <strong>output</strong> or <strong>maximum current</strong>, <strong>pinout</strong> (which pin does what), and the <strong>absolute maximum ratings</strong> (values that destroy the part if exceeded).</p>
+
+    <h3>Check yourself</h3>
+    <p>Think of your answer first, then open it to check.</p>
+    <details class="check"><summary>1. What kind of part is C17? And Q2? And J5?</summary>
+      <div class="answer"><p>C17: a capacitor. Q2: a transistor (on our board, a MOSFET). J5: a connector.</p></div></details>
+    <details class="check"><summary>2. Two wires cross on a schematic, with no dot. Are they connected?</summary>
+      <div class="answer"><p><strong>No.</strong> Only a dot means a connection. Without it, the lines just pass over each other.</p></div></details>
+    <details class="check"><summary>3. A net label THROTTLE appears twice on the same sheet, with no line between them. Connected?</summary>
+      <div class="answer"><p><strong>Yes.</strong> Same name, same sheet: connected.</p></div></details>
+    <details class="check"><summary>4. What is the difference between a net label and a global label?</summary>
+      <div class="answer"><p>A net label connects points with the same name on <strong>one sheet</strong>. A global label (the flag shape) connects them on <strong>every sheet</strong> of the project.</p></div></details>
+    <details class="check"><summary>5. What does +3V3 mean?</summary>
+      <div class="answer"><p>The 3.3 V supply. As in 4k7, the letter V replaces the decimal point.</p></div></details>
+
+    <nav class="lesson-nav">
+      <a href="lesson04.html">← Overview</a>
+      <a class="next" href="lesson04-activities.html">Next: Activities →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

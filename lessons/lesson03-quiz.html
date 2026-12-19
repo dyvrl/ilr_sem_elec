@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 3 · Quiz: Series, parallel and the voltage divider · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 3 of 26</p>
+    <h1>Lesson 3: Series, parallel and the voltage divider</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson03.html"><span class="step">1</span> Overview</a>
+      <a href="lesson03-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson03-activities.html"><span class="step">3</span> Activities</a>
+      <a href="lesson03-quiz.html" class="current" aria-current="page"><span class="step">4</span> Quiz</a>
+      <a href="lesson03-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="quiz">Exit quiz</h2>
+    <p>Answer alone, without looking back at the lesson pages. Then check your answers in the next section and count your score. You are ready for lesson 4 when you score 8 or more out of 10 <strong>and</strong> can explain, without notes, how VBUS_SENSE turns 48 V into a voltage the STM32 can read. Less than 8: re-read the theory for the questions you missed and ask the teacher about anything still unclear.</p>
+    <ol>
+      <li>2 kΩ and 5 kΩ in series. What is the total resistance?</li>
+      <li>Two 1 kΩ resistors in parallel. What is the total resistance?</li>
+      <li>In series, what is the same for both resistors: the current or the voltage? And in parallel?</li>
+      <li>State Kirchhoff's current law in your own words.</li>
+      <li>A loop has a 9 V battery, a resistor with 6 V across it and an LED. What voltage is across the LED?</li>
+      <li>Write the voltage divider formula.</li>
+      <li>A divider has R1 = 10 kΩ and R2 = 10 kΩ on 5 V. What is Vout?</li>
+      <li>Same divider with R2 = 100 kΩ. Is Vout closer to 0 V or to 5 V? Why?</li>
+      <li>Why can't you power a motor from the middle of a voltage divider?</li>
+      <li>On our car, R30 + R31 = 200 kΩ and R32 = 10 kΩ. What is VBUS_SENSE at 48 V, and why must it stay below 3.3 V?</li>
+    </ol>
+
+    <h2 id="quiz-answers">Quiz answers</h2>
+    <details class="check"><summary>Open only after you have finished the quiz</summary>
+      <div class="answer">
+        <ol>
+          <li>2 + 5 = 7 kΩ.</li>
+          <li>Half of one: 500 Ω.</li>
+          <li>Series: the same current. Parallel: the same voltage.</li>
+          <li>The current flowing into a point equals the current flowing out of it.</li>
+          <li>9 − 6 = 3 V (Kirchhoff's voltage law).</li>
+          <li>Vout = Vin × R2 ÷ (R1 + R2).</li>
+          <li>5 × 10 ÷ 20 = 2.5 V.</li>
+          <li>Closer to 5 V (5 × 100 ÷ 110 ≈ 4.55 V): the bigger resistor takes the bigger share of the voltage, and R2 is the one Vout is measured across.</li>
+          <li>The motor takes current, so it acts like a resistor in parallel with R2. Vout drops a lot. A divider is only for signals that something looks at without taking current.</li>
+          <li>48 × 10 ÷ 210 ≈ 2.29 V. The STM32's inputs can only measure 0 to 3.3 V; above that the reading is wrong and the chip can be damaged.</li>
+        </ol>
+      </div></details>
+
+    <h2 id="words">Words to remember</h2>
+    <table>
+      <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Series</td><td>One after the other: same current, resistances add (R1 + R2)</td></tr>
+        <tr><td>Parallel (∥)</td><td>Side by side: same voltage, current splits, total smaller than the smallest</td></tr>
+        <tr><td>Node</td><td>A point where several wires meet (a row of the breadboard)</td></tr>
+        <tr><td>Kirchhoff's current law</td><td>Current into a point = current out of it</td></tr>
+        <tr><td>Kirchhoff's voltage law</td><td>Around a loop, the parts' voltages add up to the supply</td></tr>
+        <tr><td>Voltage divider</td><td>Two resistors in series; the middle point gives Vout = Vin × R2 ÷ (R1 + R2)</td></tr>
+        <tr><td>Load</td><td>Whatever takes current from a circuit's output</td></tr>
+        <tr><td>VBUS_SENSE</td><td>Our car's battery voltage divided by 21, read by the STM32</td></tr>
+        <tr><td>STM32</td><td>The microcontroller on our car; its inputs measure 0 to 3.3 V</td></tr>
+      </tbody>
+    </table>
+
+    <nav class="lesson-nav">
+      <a href="lesson03-activities.html">← Activities</a>
+      <a class="next" href="lesson03-cheatsheet.html">Next: Cheat sheet →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>

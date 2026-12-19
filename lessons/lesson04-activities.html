@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 4 · Activities: How to read a schematic · Software &amp; Electronics</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="site-title" href="../index.html">Shell Eco-marathon <span>·</span> Software &amp; Electronics</a>
+      <nav><a href="../index.html">All lessons</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="meta">Phase 1 · Lesson 4 of 26</p>
+    <h1>Lesson 4: How to read a schematic</h1>
+    <nav class="lesson-tabs" aria-label="Lesson parts">
+      <a href="lesson04.html"><span class="step">1</span> Overview</a>
+      <a href="lesson04-theory.html"><span class="step">2</span> Theory</a>
+      <a href="lesson04-activities.html" class="current" aria-current="page"><span class="step">3</span> Activities</a>
+      <a href="lesson04-quiz.html"><span class="step">4</span> Quiz</a>
+      <a href="lesson04-cheatsheet.html"><span class="step">5</span> Cheat sheet</a>
+    </nav>
+
+    <h2 id="warmup">Warm-up: install KiCad</h2>
+    <ol>
+      <li>Go to <a href="https://www.kicad.org/download/" target="_blank" rel="noopener">kicad.org/download</a> and choose your operating system.</li>
+      <li>Download and install the latest <strong>stable</strong> version. Our project was made with <strong>KiCad 10</strong>, so you need version 10 or newer to open it. KiCad is free and has no account to create.</li>
+      <li>Start KiCad. You see the project manager: a list of files on the left and buttons for the Schematic Editor and the PCB Editor on the right.</li>
+    </ol>
+    <details class="stuck"><summary>Stuck? The installation is slow or asks for options</summary>
+      <div class="answer">
+        <ul>
+          <li>The download is large (more than 1 GB on Windows). Start it first and read the Theory page while it downloads.</li>
+          <li>Keep all the default options, including the symbol and footprint libraries: you need them.</li>
+          <li>On a school computer where you cannot install programs, ask for one where you can.</li>
+        </ul>
+      </div></details>
+
+    <h2 id="activities">Activities</h2>
+
+    <section class="activity">
+      <h3>Activity 1: Draw your lesson 2 LED circuit</h3>
+      <div class="box goal"><p><strong>Goal:</strong> draw the 5 V, 330 Ω, red LED circuit from lesson 2 as a real schematic and let KiCad check it.</p></div>
+      <p>KiCad works best with keyboard shortcuts. The most useful ones in the Schematic Editor:</p>
+      <table>
+        <thead><tr><th>Key</th><th>Does</th><th>Key</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>A</code></td><td>Add a symbol (part)</td><td><code>W</code></td><td>Draw a wire</td></tr>
+          <tr><td><code>P</code></td><td>Add a power symbol</td><td><code>R</code></td><td>Rotate the part under the mouse</td></tr>
+          <tr><td><code>E</code></td><td>Edit the part under the mouse (value...)</td><td><code>M</code></td><td>Move the part under the mouse</td></tr>
+          <tr><td><code>Esc</code></td><td>Stop the current tool</td><td><code>Delete</code></td><td>Delete the part under the mouse</td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li>In KiCad: <strong>File → New Project</strong>. Name it <code>lesson04_led</code> and save it in your own folder.</li>
+        <li>Double-click <code>lesson04_led.kicad_sch</code> in the list: the Schematic Editor opens.</li>
+        <li>Press <code>P</code>, type <code>+5V</code>, choose it and click to place it near the top. Press <code>P</code> again, type <code>GND</code> and place it near the bottom.</li>
+        <li>Press <code>A</code>, type <code>R</code>, choose <strong>R</strong> (library "Device") and place it under +5V. Press <code>R</code> before clicking if you want to rotate it.</li>
+        <li>Press <code>A</code>, type <code>LED</code>, choose <strong>LED</strong> (library "Device") and place it under the resistor. Rotate it so the triangle points <strong>down</strong>, towards GND: current flows in the direction of the triangle.</li>
+        <li>Press <code>W</code> and click from the end of one pin to the next: +5V → resistor → LED → GND. Press <code>Esc</code> to stop.</li>
+        <li>Hover over the resistor and press <code>E</code>. Set the <strong>Value</strong> to <code>330</code>. Do the same for the LED: value <code>Red</code>.</li>
+        <li>If the parts are called R? and D?, give them numbers: <strong>Tools → Annotate Schematic → Annotate</strong>. They become R1 and D1.</li>
+        <li>Check your work: <strong>Inspect → Electrical Rules Checker → Run ERC</strong>. Read the result (see below), fix it, run it again, then save with <code>Ctrl+S</code> (<code>Cmd+S</code> on a Mac).</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <p>Your drawing has four symbols in one loop: +5V at the top, R1 330, D1 Red with the triangle pointing down, GND at the bottom.</p>
+          <p>The first ERC run shows errors like <em>"Input Power pin not driven by any Output Power pins"</em> on +5V and on GND. KiCad does not know where the power comes from: in real life it is the power module, which is not on your drawing.</p>
+          <p>The fix: press <code>P</code>, type <code>PWR_FLAG</code>, and place one on the +5V wire and one on the GND wire. A PWR_FLAG tells KiCad "power enters here". Run ERC again: <strong>0 errors</strong>. Our real power schematic uses three of these flags (on +5V, +3V3 and GND).</p>
+        </div></details>
+      <details class="stuck"><summary>Stuck? The wire does not connect, or ERC says "pin not connected"</summary>
+        <div class="answer">
+          <ul>
+            <li>A wire must end exactly on the end of a pin. When it is connected, the small circle at the end of the pin disappears.</li>
+            <li>Zoom in with the mouse wheel to see the pin ends better.</li>
+            <li>To redo a wire: hover it, press <code>Delete</code>, and draw it again with <code>W</code>.</li>
+            <li>Cannot find a symbol? Type less: <code>LED</code> lists many LEDs; pick the plain one in the "Device" library.</li>
+          </ul>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 2: Scavenger hunt on our power schematic</h3>
+      <div class="box goal"><p><strong>Goal:</strong> name every part of our real power schematic and say what it does.</p></div>
+      <p>Use the picture below (click it for full size), or open the Power sheet in KiCad (Activity 4 shows how). For each block, list its parts and guess their job from the symbol, the value and the block's title. Then open the answers.</p>
+      <figure>
+        <a href="../figures/lesson04/power-schematic.png"><img src="../figures/lesson04/power-schematic.png" alt="Our motor controller's power schematic with the blocks +48V IN, +12V / +5V, +48V to +12V, +12V to +5V, BUS VOLTAGE SENSE, POWER LEDS, TEST POINTS and STATUS LEDS"></a>
+        <figcaption>Our motor controller's power schematic.</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th>Block</th><th>Parts to find</th><th>What do they do?</th></tr></thead>
+        <tbody>
+          <tr><td>+48V IN</td><td>J1</td><td class="blank"></td></tr>
+          <tr><td>+48V to +12V</td><td>F1, L4, C4, C5, C6, PS1</td><td class="blank"></td></tr>
+          <tr><td>+12V to +5V</td><td>F2, L1, C1, C2, C3, PS2</td><td class="blank"></td></tr>
+          <tr><td>BUS VOLTAGE SENSE</td><td>R30, R31, R32, C30</td><td class="blank"></td></tr>
+          <tr><td>POWER LEDS</td><td>R33 to R36, D3 to D6, JP1</td><td class="blank"></td></tr>
+          <tr><td>STATUS LEDS</td><td>R37 to R39, D7 to D9</td><td class="blank"></td></tr>
+          <tr><td>TEST POINTS</td><td>TP1 to TP5</td><td class="blank"></td></tr>
+        </tbody>
+      </table>
+      <details class="check"><summary>Answers</summary>
+        <div class="answer">
+          <ul>
+            <li><strong>J1</strong>: connector (terminal block) where the 48 V battery cables are screwed in.</li>
+            <li><strong>F1</strong> (2 A): fuse that protects the 12 V supply. <strong>L4</strong>: coil and <strong>C4, C5, C6</strong>: capacitors; together they filter the 48 V before PS1. <strong>PS1</strong>: power supply module that turns 48 V into 12 V.</li>
+            <li><strong>F2</strong> (1 A): fuse. <strong>L1, C1, C2, C3</strong>: filter. <strong>PS2</strong>: power supply module, 12 V to 5 V. (J11 lets the 12 V and 5 V out to other boards.)</li>
+            <li><strong>R30, R31, R32</strong>: the voltage divider from lesson 3, making VBUS_SENSE. <strong>C30</strong> (100 nF): smooths that signal so the reading is steady (lesson 5).</li>
+            <li><strong>R33 to R36</strong>: resistors that set the current of <strong>D3 to D6</strong>, the green LEDs showing that +48V, +12V, +5V and +3V3 are present. <strong>JP1</strong>: a jumper; remove it to turn these LEDs off and save energy during the race.</li>
+            <li><strong>R37 to R39</strong> and <strong>D7 to D9</strong>: three LEDs (green, red, yellow) driven by the microcontroller: heartbeat, fault and link.</li>
+            <li><strong>TP1 to TP5</strong>: test points, small pads where you can touch the multimeter probe to check +48V, +12V, +5V, VBUS_SENSE and GND.</li>
+          </ul>
+          <p>Extra check from lesson 1: can you see why R33 is 100k but R36 is only 1.3k? Both LEDs get a similar small current, but R33 has 48 V to drop and R36 only 3.3 V.</p>
+        </div></details>
+    </section>
+
+    <section class="activity">
+      <h3>Activity 3: Read a datasheet</h3>
+      <div class="box goal"><p><strong>Goal:</strong> find the datasheet of PS2, the 12 V to 5 V module, and check from its first page that our design uses it correctly.</p></div>
+      <ol>
+        <li>Find PS2 on the power schematic. Its value is the part number: <strong>TSR_2-2450N</strong>, made by TRACO Power.</li>
+        <li>Open its datasheet: <a href="https://www.tracopower.com/sites/default/files/products/datasheets/tsr2n_datasheet.pdf" target="_blank" rel="noopener">TSR 2N series datasheet (PDF)</a>. In KiCad you can also double-click PS2 and follow the link in its <strong>Datasheet</strong> field.</li>
+        <li>The datasheet covers a whole <strong>series</strong> of similar modules. Find the line for <strong>TSR 2-2450N</strong> in the models table.</li>
+        <li>Answer: What input voltage range does it accept? What output voltage and maximum current does it give? What is its efficiency? What does each of its 3 pins do?</li>
+        <li>Check our design: PS2 is fed with 12 V. Is that inside its input range? Do its pin numbers match the schematic symbol?</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <ul>
+            <li>Input: <strong>6.5 to 36 V</strong> (12 V nominal). Output: <strong>5 V</strong>, up to <strong>2 A</strong> (2000 mA). Efficiency: about <strong>93 %</strong>.</li>
+            <li>Pins: <strong>1 = +Vin</strong>, <strong>2 = Ground</strong>, <strong>3 = +Vout</strong>. On our schematic, PS2's symbol shows +VIN on pin 1, GROUND on pin 2 and +VOUT on pin 3: they match.</li>
+            <li>12 V is well inside 6.5 to 36 V: correct.</li>
+            <li>With lesson 2: the most power it can deliver is 5 V × 2 A = 10 W. 93 % efficiency means only about 7 % turns into heat, much better than a resistor would do.</li>
+          </ul>
+        </div></details>
+    </section>
+
+    <h2 id="car">Link to our car: follow VBUS_SENSE</h2>
+    <section class="activity">
+      <h3>Activity 4: From the battery to the microcontroller</h3>
+      <div class="box goal"><p><strong>Goal:</strong> in our real KiCad project, follow the VBUS_SENSE signal from the divider you studied in lesson 3 to the pin of the microcontroller that measures it.</p></div>
+      <ol>
+        <li>In KiCad: <strong>File → Open Project</strong> and choose <code>ilr_motor_controller.kicad_pro</code> in your copy of the folder. Open the Schematic Editor.</li>
+        <li>You see the <strong>top sheet</strong>: five boxes, one per sub-sheet. Find the list of sheets on the left (the hierarchy navigator; if it is hidden, use <strong>View → Show Hierarchy Navigator</strong>).</li>
+        <li>Double-click <strong>Power</strong>. Find the BUS VOLTAGE SENSE block and its flag-shaped label <strong>VBUS_SENSE</strong>. It is a <strong>global</strong> label: it continues on another sheet.</li>
+        <li>Find the other end: <strong>Edit → Find</strong> (<code>Ctrl+F</code>, <code>Cmd+F</code> on a Mac), type <code>VBUS_SENSE</code>, and search all sheets. Jump to the result that is not on the Power sheet.</li>
+        <li>Answer: on which sheet does VBUS_SENSE arrive? Which part (designator and value) does it connect to? Read the notes on the Power sheet: which pin of the microcontroller measures it?</li>
+        <li>Extra: on the same sheet, find the net label <strong>THROTTLE</strong>. Is it a net label or a global label? Read the note next to it: which pin reads the throttle?</li>
+      </ol>
+      <details class="check"><summary>What you should find</summary>
+        <div class="answer">
+          <ul>
+            <li>VBUS_SENSE arrives on the <strong>MCU and IO</strong> sheet.</li>
+            <li>It connects to <strong>U2</strong>, the <strong>NUCLEO-F411RE</strong> board, which carries the STM32 microcontroller.</li>
+            <li>The note on the Power sheet says: VBUS_SENSE goes to STM32 pin <strong>PB0</strong> (ADC1_IN8). The ADC is the part of the chip that measures voltages: lesson 9.</li>
+            <li>THROTTLE is a plain <strong>net label</strong>: it only connects points on the MCU and IO sheet. The note says it goes to pin <strong>PA1</strong> (ADC1_IN1).</li>
+          </ul>
+          <p>You just followed a real signal across two pages of a professional schematic: 48 V battery → J1 → R30, R31, R32 → VBUS_SENSE → U2 pin PB0.</p>
+        </div></details>
+      <details class="stuck"><summary>Stuck? KiCad will not open the project, or Find shows nothing</summary>
+        <div class="answer">
+          <ul>
+            <li>"File created by a newer version": update KiCad to version 10 or newer.</li>
+            <li>Open the <code>.kicad_pro</code> file, not a single <code>.kicad_sch</code>: otherwise the sheets are not linked.</li>
+            <li>In the Find window, make sure the search covers all sheets, not only the current one.</li>
+            <li>Missing symbols drawn as boxes with question marks? The project's own libraries are in the folder; keep the whole folder together.</li>
+          </ul>
+        </div></details>
+    </section>
+
+    <nav class="lesson-nav">
+      <a href="lesson04-theory.html">← Theory</a>
+      <a class="next" href="lesson04-quiz.html">Next: Quiz →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">Institut Le Rosey · Shell Eco-marathon team · Software &amp; Electronics</div>
+  </footer>
+</body>
+</html>
